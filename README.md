@@ -71,3 +71,10 @@
 - 强制 L004 装饰螺纹线：STEP 导入、测量后在保存/截图前，自动为 2×M20×1.5-6H、4×3/4-16 UNF-2B、4×M6 的孔口调用 IFeatureManager.InsertCosmeticThread3（深入视图方向后选边），共10个 CosmeticThread；保存后重开文件复核原生特征与渲染线纹。
 - 保存后重新打开刚保存的原生文件再截图，确保装饰螺纹效果进入海报和视图。
 - 新增加工偏好：对本例4个Ø2工艺孔，用户判定全部删除，不能擅自把工艺孔画成实体小孔。
+
+
+## v1.4.0 已验收
+
+- 用户明确回复“通过”，已调用 cad_atelier_review approved:true。
+- 新增已认可方法 **M002 高压六通 v1**（自检 97.8 分）：删除4个Ø2工艺孔、10个 SolidWorks CosmeticThread 装饰螺纹线均已写入。
+- 完整工坊记忆已放入本仓库 `playbook/memory.json`（memory revision 30，含 M001、M002 和 L001–L005）。新电脑安装后把 `CAD_ATELIER_MEMORY_PATH` 指向本 clone 的该文件，即可共享与推送后续升级。

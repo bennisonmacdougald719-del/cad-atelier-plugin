@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": 2,
+  "revision": 30,
+  "updatedAt": "2026-12-23T11:56:36.352Z",
+  "principles": [
+    {
+      "id": "P01",
+      "text": "图纸是最高依据：尺寸、公差、配合、孔径、孔位、孔型、螺纹和表面要求严格对照图纸标注；不得用未注尺寸自行决定关键几何。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P02",
+      "text": "缺信息或标注互相冲突时先停下来问：明确说出缺了什么、存在哪些解释，不擅自选择其中一个继续。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P03",
+      "text": "用户澄清或纠正后，用 cad_atelier_learn 记入长期工坊记忆；以后同类任务先读并遵守。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P04",
+      "text": "渲染和版式可以自由设计，但模型事实、尺寸、孔说明与限制不得为了美观而改写、夸大或编造。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P05",
+      "text": "图纸标注与CAD图线量取不一致时，以标注为设计依据，并在交付和成图中明确记录差异及采用的数值。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P06",
+      "text": "凡用简化方式表达螺纹、孔、倒角或省略特征，必须在模型说明和成图中显眼标注“简化”；不得让读者误以为完整牙型已建立。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P07",
+      "text": "每次交付候选以前，必须把 DWG/PDF/DXF 二维图纸与三维模型的尺寸、孔设计和外观至少做两轮不同证据的复核；未达 85 分或仍有不明确项时不得当作最终成品交付。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    },
+    {
+      "id": "P08",
+      "text": "完成一个零件不等于方法自动被认可：先记录本轮草稿与自检；用户明确说通过后，才用 cad_atelier_review 总结该零件制作方法并升级到方法库。用户指出偏差时进入修订轮，未通过的方法不得写成长期规则。",
+      "learnedAt": "2026-12-23T07:21:54.618Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L001",
+      "text": "画图前必须先看懂二维图：先读 DWG/PDF/DXF，再开始三维建模。有不懂或有图纸问题必须先向用户提出并等待讨论；如果图纸没问题，也必须明确告诉用户后才可自行开始绘制。",
+      "context": "用户 2026-12-23 追加的读图顺序规则",
+      "source": "user_taught",
+      "learnedAt": "2026-12-23T07:30:36.519Z"
+    },
+    {
+      "id": "L002",
+      "text": "每完成一个零件都学习并升级一次插件方法；但只有用户明确验收通过后才总结制作方法并写入方法库。用户说不行或指出偏差就先修订，未通过不得升级。",
+      "context": "用户 2026-12-23 追加的逐零件验收学习规则",
+      "source": "user_taught",
+      "learnedAt": "2026-12-23T07:30:36.530Z"
+    },
+    {
+      "id": "L003",
+      "text": "长期学习与同类复用：持续累积已验收的图纸范例、零件结构族与工法。每遇到新图先对照已验收方法和同系列范例，若图纸清晰、特征能完全映射到已确认的既住规则，不再重复向用户提已回答过的问题，直接参考历史实例造型、出候选并完成两轮自检再交用户验收；若出现新歧义、矛盾或未覆盖特征，仍须明确指出并等待确认。不得无证据宣称100%相符，必须逐项audit，真实无法消除的简化要显著记minor。",
+      "context": "用户长期目标：越做越多后能自行识图、出3D与效果图，并在同类型图纸上复用已学方法直接绘制，持续升级插件。",
+      "source": "user_taught",
+      "learnedAt": "2026-12-23T10:14:29.383Z"
+    },
+    {
+      "id": "L004",
+      "text": "以后模型的内螺纹不要只画成普通光滑孔口或只靠文字说明简化。完成SolidWorks原生件后，对相应螺纹孔用“插入→注解→装饰螺纹线”（Cosmetic Thread）加上正确的螺纹装饰线，确保效果可见；可保持阶梯孔径、退刀槽等实体简化，但装饰螺纹线必须体现。",
+      "context": "用户审阅高压六通候选时指出的通用做法，原话：“以后螺纹都可以这样做”。",
+      "source": "user_taught",
+      "learnedAt": "2026-12-23T10:43:32.490Z"
+    },
+    {
+      "id": "L005",
+      "text": "图纸上标作工艺孔、退刀孔的小孔不能未经确认就擅自建成实体孔。用户可根据加工意图明确要求将其全部删除；被指出的多余小孔应删除，不应保留任何实例。",
+      "context": "高压六通：用户指出模型里4个Ø2工艺孔均应删除、一个都没有。",
+      "source": "user_taught",
+      "learnedAt": "2026-12-23T10:43:32.497Z"
+    }
+  ],
+  "methods": [
+    {
+      "id": "M001",
+      "part_id": "part-ea480636a6",
+      "title": "密封块",
+      "version": 1,
+      "summary": "密封块（阶梯回转密封件）方法与验收要点 v1：①先用 cad_atelier_intake 读图，确认外廓Ø120×总高128、外圆双密封槽槽根Ø110/槽宽7.7×槽深5.0/两槽中心距27、下端面环槽Ø80×3.5、上端M48×2→中段M20×1.5→下端M60×2、中心Ø5孔及材料17-4PH/28–32 HRC等注释；不懂先问，图纸清楚才动手。②以同轴阶梯回转体建模，STEP导入SolidWorks保存原生件；用GetPartBox/Primitive实测复核，不能只凭缩略图判断。③螺纹仅用阶梯孔径+退刀槽简化，必须在交付和海报显著标注，不能冒充完整牙型；自动版海报未复排的图纸注释要列为 minor。④交付前做两轮不同证据的 audit，四类 dimensions/holes/appearance/annotations 全覆盖：第一轮逐项比标注与实测，第二轮做三向视图、体积/包络数值交叉复核；本件自检88分。⑤用户明确通过后，用 cad_atelier_review 记录该零件方法并升级方法库；用户提出偏差则退回重修并重新两轮 audit。",
+      "iteration": 1,
+      "checked_score": 88,
+      "audit_passes": 2,
+      "approvedAt": "2026-12-23T07:47:14.648Z",
+      "feedback": "用户于本轮对话正式回复“通过”，验收 iteration 1 候选及88分自检。"
+    },
+    {
+      "id": "M002",
+      "part_id": "part-0cb1e58f7a",
+      "title": "高压六通",
+      "version": 1,
+      "summary": "高压六通（150×50×50矩形六通阀块）制作方法 v1：①读图：HP2025-4-6T，SUS304，1:1.5；四角4-M6安装盲孔。先登记intake，再处理冲突：右视图底部“28”与图线实测30.046冲突，用户确认按标注28；2×Ø21是孔下面的退刀槽（按标称Ø21）；2-Ø2工艺孔两处标注共4个，用户明确要求全部删除、一个不留。②端口：4-UNF3/4-16=150×50主面2个（X30/120、Z16，开口Y=50方向）+两个50×50端面各1个（中心Y25、Z25.5）；2-M20×1.5-6H=顶面2个（X30/120、Y25、Z50起）；M6四角中心X6/144、Y6/44，孔距138×38、边距6。③造型：150×50×50、外棱C1。M20端20倒角至18，简化螺纹孔约Ø18再到退刀槽Ø21×3；Ø7.9→Ø4.8锥过渡约60°，Ø4.8通至主孔。主面UNF大孔直段终点按标注28（Y=22），再锥尖收口；端面UNF孔用同一阶梯孔中心链并与X向Ø4.8中心通道相接。M6四角为底面孔，标称深15（钻尖到18）。④按用户通用规则：所有螺纹孔都不能只留光滑孔口；在SolidWorks“插入→注解→装饰螺纹线”加装饰螺纹线（Cosmetic Thread）。用FeatureManager.InsertCosmeticThread3为2×M20×1.5-6H、4×3/4-16 UNF-2B、4×M6×1.0-6H共10孔添加；必须先把视图切到目标孔可见（此导入方向下顶面用*Front、主面用*Top、左端*Left、右端*Right、底部M6用*Back），选非基准点角度圆周上的边并确认SelectByID2成功，再Insert。保存后重开SLDPRT，递归FeatureManager确认MBimport下有10个CosmeticThread名称1..10；等轴测截图可见螺纹线纹。⑤去Ø2工艺孔后：实体1、91面177边，体积340.846 cm³，面积447.128 cm²；无Ø2孔，原四个小圆点消失；重开截图全部可见主口和4个M6均有装饰螺纹线。⑥流水线坑：SolidWorks GetPartBox/GetMassProperties返回SI米，写毫米要×1000/×1e9/×1e6；重跑同路径前须关闭自己同路径旧SLDPRT并删旧文件，SaveAs3返回非0必须报错；保存后需重开原生件再截图，否则当前会话可能不显示装饰螺纹线。⑦两轮audit 97.78/97.78，无blocking；通用技术注释（GB1804-f、未注倒角1×30°等）未全排入海报仍记minor。⑧用户明确通过后升级为M002；同类图先复用此端口拓扑、退刀槽/阶梯链、去多余工艺孔、装饰螺纹线流程。",
+      "iteration": 4,
+      "checked_score": 97.8,
+      "audit_passes": 2,
+      "approvedAt": "2026-12-23T11:56:36.352Z",
+      "feedback": ""
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-ea480636a6",
+      "title": "密封块",
+      "createdAt": "2026-12-23T07:22:52.668Z",
+      "currentIteration": 1,
+      "iterations": [
+        {
+          "n": 1,
+          "at": "2026-12-23T07:22:52.668Z",
+          "theme": "copper",
+          "title": "密封块",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\密封块.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\密封块_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\密封块_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "密封块",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块2026-8-20.step",
+            "source_hash": "ea480636a604ba18df7ebdedb869b2559e9ee8e1b80a3f32d1a6d6d6a30188cf",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -60,
+              0,
+              -60,
+              60,
+              128,
+              60
+            ],
+            "extents_xyz_mm": [
+              120,
+              128,
+              120
+            ],
+            "extents_mm": [
+              120,
+              120,
+              128
+            ],
+            "volume_mm3": 866806.4212702722,
+            "surface_area_mm2": 95265.24349381341,
+            "centroid_mm": [
+              2.467830747533123e-15,
+              80.24310227093028,
+              -2.695319028580473e-15
+            ],
+            "volume_cm3": 866.806,
+            "surface_area_cm2": 952.652,
+            "faces": 195,
+            "edges": 390,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块_三维工坊\\密封块.SLDPRT",
+            "bucket": "compact",
+            "theme": "copper",
+            "theme_label": "松石铜光",
+            "theme_label_en": "VERDIGRIS & COPPER",
+            "auto_chosen_theme": "copper",
+            "drawing_notes": ""
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\川大项目图纸\\密封块试压组件2026-8-20\\密封块2026-8-20.dwg"
+          ],
+          "drawing_notes": ""
+        }
+      ],
+      "audits": [
+        {
+          "n": 1,
+          "iteration": 1,
+          "pass": 1,
+          "at": "2026-12-23T07:23:41.011Z",
+          "score": 88,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "主图对照：原DWG标注最大外径Ø120、轴向总高128 mm。SolidWorks导入后 GetPartBox 为 X[-60,60]=120、Z[-60,60]=120、Y[0,128]=128；外径与总高一致。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "DWG标注外圆槽根Ø110、下端面密封槽外径Ø80、槽宽7.7×槽深5.0、两槽中心距27 mm、中心细孔Ø5 mm；此前按标注核对并建立的原型经STEP回读，包络/拓扑（1实体195面390边）未变。"
+            },
+            {
+              "category": "holes",
+              "status": "minor",
+              "detail": "DWG标注上端M48×2、中段M20×1.5、下端M60×2及中心Ø5孔；3D为对应同轴阶梯孔、退刀槽和阶梯孔径，孔位孔径关系一致，但未建螺旋牙型（此前已注明简化），记minor。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "把DWG主视图轮廓与3D正视图逐段比对：上端外圆台阶—外圆双密封槽—下端阶梯及端面环形槽的外形层级相符，中心孔同轴；三向视口的形状吻合，双色只是显示映射不改几何。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "DWG含17-4PH材料、28–32 HRC、数量04及完整螺纹标注；本轮通用海报只呈现实测包络和体量，未逐项重排这些注释。没有写入错误数值，但说明覆盖不足，记minor。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\川大项目图纸\\密封块试压组件2026-8-20\\密封块2026-8-20.dwg",
+              "name": "密封块2026-8-20.dwg",
+              "ext": "dwg",
+              "bytes": 115873,
+              "sha256": "c0a2732facb96f13552b3a420d7aac88b4a3c890ef1b51e2ea3025db24354930"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"主图对照：原DWG标注最大外径Ø120、轴向总高128 mm。SolidWorks导入后 GetPartBox 为 X[-60,60]=120、Z[-60,60]=120、Y[0,128]=128；外径与总高一致。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"DWG标注外圆槽根Ø110、下端面密封槽外径Ø80、槽宽7.7×槽深5.0、两槽中心距27 mm、中心细孔Ø5 mm；此前按标注核对并建立的原型经STEP回读，包络/拓扑（1实体195面390边）未变。\"},{\"category\":\"holes\",\"status\":\"minor\",\"detail\":\"DWG标注上端M48×2、中段M20×1.5、下端M60×2及中心Ø5孔；3D为对应同轴阶梯孔、退刀槽和阶梯孔径，孔位孔径关系一致，但未建螺旋牙型（此前已注明简化），记minor。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"把DWG主视图轮廓与3D正视图逐段比对：上端外圆台阶—外圆双密封槽—下端阶梯及端面环形槽的外形层级相符，中心孔同轴；三向视口的形状吻合，双色只是显示映射不改几何。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"DWG含17-4PH材料、28–32 HRC、数量04及完整螺纹标注；本轮通用海报只呈现实测包络和体量，未逐项重排这些注释。没有写入错误数值，但说明覆盖不足，记minor。\"}]"
+        },
+        {
+          "n": 2,
+          "iteration": 1,
+          "pass": 2,
+          "at": "2026-12-23T07:23:48.314Z",
+          "score": 88,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "第二轮改用数值交叉复核：SolidWorks实测包络 120×120×128 mm，体积866806.4 mm³，包络体积1,843,200 mm³，填充率47.0%；与DWG的Ø120外径、128总高及阶梯截面读数量级相符，没有超界或缩放矛盾。"
+            },
+            {
+              "category": "holes",
+              "status": "minor",
+              "detail": "第二轮从俯视与正视记录孔系：同心中心孔、上端/中段/下端阶梯孔层级与图纸的M48×2→M20×1.5→M60×2对应，中心Ø5孔可见；内螺纹仍以台阶孔径+退刀槽简化，没有螺旋牙型，维持minor。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "第二轮外观复核：等轴测/正视/俯视的外轮廓、外圆双槽位置及端面台阶与图纸外观一致；模型颜色改为松石铜光仅为海报显示，不改变材料或几何。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "第二轮对照注释：图纸材料17-4PH、固溶处理28–32 HRC、数量04等未写入本轮自动海报（上一轮人工版曾列出）；自动版只显示STEP实测值，无错标但注释覆盖不全，维持minor。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\川大项目图纸\\密封块试压组件2026-8-20\\密封块2026-8-20.dwg",
+              "name": "密封块2026-8-20.dwg",
+              "ext": "dwg",
+              "bytes": 115873,
+              "sha256": "c0a2732facb96f13552b3a420d7aac88b4a3c890ef1b51e2ea3025db24354930"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"第二轮改用数值交叉复核：SolidWorks实测包络 120×120×128 mm，体积866806.4 mm³，包络体积1,843,200 mm³，填充率47.0%；与DWG的Ø120外径、128总高及阶梯截面读数量级相符，没有超界或缩放矛盾。\"},{\"category\":\"holes\",\"status\":\"minor\",\"detail\":\"第二轮从俯视与正视记录孔系：同心中心孔、上端/中段/下端阶梯孔层级与图纸的M48×2→M20×1.5→M60×2对应，中心Ø5孔可见；内螺纹仍以台阶孔径+退刀槽简化，没有螺旋牙型，维持minor。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"第二轮外观复核：等轴测/正视/俯视的外轮廓、外圆双槽位置及端面台阶与图纸外观一致；模型颜色改为松石铜光仅为海报显示，不改变材料或几何。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"第二轮对照注释：图纸材料17-4PH、固溶处理28–32 HRC、数量04等未写入本轮自动海报（上一轮人工版曾列出）；自动版只显示STEP实测值，无错标但注释覆盖不全，维持minor。\"}]"
+        }
+      ],
+      "reviews": [
+        {
+          "at": "2026-12-23T07:47:14.648Z",
+          "approved": true,
+          "feedback": "用户于本轮对话正式回复“通过”，验收 iteration 1 候选及88分自检。",
+          "method_id": "M001"
+        }
+      ],
+      "status": "approved",
+      "method_id": "M001",
+      "stepPath": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块2026-8-20.step",
+      "updatedAt": "2026-12-23T07:47:14.648Z",
+      "approvedAt": "2026-12-23T07:47:14.648Z"
+    },
+    {
+      "id": "part-babafef76a",
+      "title": "高压六通",
+      "createdAt": "2026-12-23T09:25:41.283Z",
+      "currentIteration": 3,
+      "iterations": [
+        {
+          "n": 1,
+          "at": "2026-12-23T09:25:41.283Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "babafef76a2eb0d309083f920395fd84fec5f7fa0c3e98a9da9a3fb1c0cee177",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_mm": [
+              0.15,
+              0.05,
+              0.05
+            ],
+            "volume_mm3": 0.0003406497340498966,
+            "surface_area_mm2": 0.045074973136537196,
+            "centroid_mm": [
+              0.07500000134790825,
+              0.024538465475117045,
+              0.024864878053235083
+            ],
+            "volume_cm3": 0,
+            "surface_area_cm2": 0,
+            "faces": 95,
+            "edges": 207,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "已确认：4-UNF3/4-16=主视图正面2+两50×50端面各1；2-M20×1.5-6H=顶面2；4-M6底角盲孔深15；2×Ø21为孔底退刀槽；Ø2工艺孔沿主视方向通到相邻孔道；右侧视图28按标注28，不按原图实测30.046；螺纹采用简化装饰螺纹线。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "已确认：4-UNF3/4-16=主视图正面2+两50×50端面各1；2-M20×1.5-6H=顶面2；4-M6底角盲孔深15；2×Ø21为孔底退刀槽；Ø2工艺孔沿主视方向通到相邻孔道；右侧视图28按标注28，不按原图实测30.046；螺纹采用简化装饰螺纹线。"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-23T09:28:41.374Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "babafef76a2eb0d309083f920395fd84fec5f7fa0c3e98a9da9a3fb1c0cee177",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340649.7340498966,
+            "surface_area_mm2": 45074.9731365372,
+            "centroid_mm": [
+              75.00000134790825,
+              24.538465475117047,
+              24.86487805323508
+            ],
+            "volume_cm3": 340.65,
+            "surface_area_cm2": 450.75,
+            "faces": 95,
+            "edges": 207,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "已确认：4-UNF3/4-16=主视图正面2+两个50×50端面各1；2-M20×1.5-6H=顶面2；4-M6底角盲孔深15；2×Ø21为孔底退刀槽；Ø2工艺孔沿主视方向通到相邻孔道；右侧视图28按标注28（不用图线30.046）；螺纹采用简化装饰螺纹线。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "已确认：4-UNF3/4-16=主视图正面2+两个50×50端面各1；2-M20×1.5-6H=顶面2；4-M6底角盲孔深15；2×Ø21为孔底退刀槽；Ø2工艺孔沿主视方向通到相邻孔道；右侧视图28按标注28（不用图线30.046）；螺纹采用简化装饰螺纹线。"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-23T09:30:59.328Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "babafef76a2eb0d309083f920395fd84fec5f7fa0c3e98a9da9a3fb1c0cee177",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340649.7340498966,
+            "surface_area_mm2": 45074.9731365372,
+            "centroid_mm": [
+              75.00000134790825,
+              24.538465475117047,
+              24.86487805323508
+            ],
+            "volume_cm3": 340.65,
+            "surface_area_cm2": 450.75,
+            "faces": 95,
+            "edges": 207,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型。4-UNF×4：前2+两端各1；2-M20×2：顶面；4-M6深15；28按标注；Ø2通邻孔。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型。4-UNF×4：前2+两端各1；2-M20×2：顶面；4-M6深15；28按标注；Ø2通邻孔。"
+        }
+      ],
+      "audits": [
+        {
+          "n": 1,
+          "iteration": 3,
+          "pass": 1,
+          "at": "2026-12-23T09:31:33.323Z",
+          "score": 95.9,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "第1轮数值复核：DWG标注总长150、总宽50、总高50；SolidWorks由STEP导入后的GetPartBox实测包络150×50×50 mm（体积340.65 cm³、表面积450.75 cm²），三向尺寸全部一致。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "孔位坐标复核：按DWG外框左下归一化，主视图两只大螺纹孔中心为X=30/120、Z=16；顶面两M20孔中心X=30/120、Y=25；两端50×50端面孔中心Y=25、Z=25.5。30、16、25.5、25等标注与三维孔轴位置相符。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "安装孔定位复核：DWG标138×38孔距、距边6；复制的参考模型与图纸四角圆心归算为X=6/144、Y=6/44，得到138×38且边距6；三维的四个底部M6盲孔即在此四点上。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "矛盾尺寸已按用户确认处理：右视图底部“28”不采用图线30.046，主面孔的Ø4.8直段终点改到距Y=50面向内28 mm（Y=22），再以锥尖收口；三维回读该退刀/直段坐标符合28。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "深度链复核：M20口尺寸20，18为从顶面到退刀槽底的总深（Z50→32），2×Ø21退刀槽高3（Z35→32）；下接Ø7.9锥过渡到Ø4.8，锥角约60°，与图中Ø7.9、Ø4.8、60°标注相符。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "端口数量与位置复核：三维上表面2个M20×1.5-6H、主视图所对应150×50面2个UNF大孔、前后两个50×50端面各1个，合计六只主端口；位置与用户更正后的布置及参考三维截图一致。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "4-M6安装孔为四角底部盲孔、不是通孔；Ø5底孔直段约16并带钻尖到18，对应图注“15”的螺纹深度与图纸钻尖示形，孔距138×38；无对角错位。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "2-Ø2工艺孔共4处：图上中心为(14,25.5)、(136,25.5)、(30,35)、(120,35)；三维按主视方向从Y=50面钻Ø2到相邻端孔/退刀槽腔体即止，不穿出背面，符合讨论方案。"
+            },
+            {
+              "category": "holes",
+              "status": "minor",
+              "detail": "螺纹按用户允许的装饰螺纹线/简化阶梯孔径表达：4-UNF3/4-16与2-M20×1.5-6H未生成真实螺旋牙型，退刀槽和Ø7.9→Ø4.8阶梯孔几何已建；海报READING NOTE已显著写明“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，记minor。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "等轴测和正/俯/右三向外形对照：150×50×50长方块、外面C1倒角、上表面2孔、正面2孔并带4个Ø2小孔、两端各1孔、底部四角4个M6；无多余凸台/错位，总体外观与用户给的参考截图一致。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "拓扑一致性：SolidWorks由STEP导入后为单一实体，95面、207边，体积340.65 cm³（原包络375 cm³的90.8%），无散体、无破面导致的异常；模型为几何实体表达，颜色只是海报显示。"
+            },
+            {
+              "category": "annotations",
+              "status": "matched",
+              "detail": "自动海报的READING NOTE已显著标注“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，并列出端口分组、4-M6深15、28按标注、Ø2通邻孔；同时manifest的drawing_notes也保留了用户确认项。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "图纸其余通用文字（SUS304材质、去尖角毛刺、未注倒角1×30°、螺纹倒角至螺口、GB/T1804-f）没有在自动海报的简短READING NOTE中全部重排（材料仅写以图纸为准）；无错写，但覆盖不全，记minor。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\高压六通.dwg",
+              "name": "高压六通.dwg",
+              "ext": "dwg",
+              "bytes": 108260,
+              "sha256": "dc5a5edad63caa70a53fe6a7a8bc15a17b2d1592a9f256fcb4f1f75cd021cc2b"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"第1轮数值复核：DWG标注总长150、总宽50、总高50；SolidWorks由STEP导入后的GetPartBox实测包络150×50×50 mm（体积340.65 cm³、表面积450.75 cm²），三向尺寸全部一致。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"孔位坐标复核：按DWG外框左下归一化，主视图两只大螺纹孔中心为X=30/120、Z=16；顶面两M20孔中心X=30/120、Y=25；两端50×50端面孔中心Y=25、Z=25.5。30、16、25.5、25等标注与三维孔轴位置相符。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"安装孔定位复核：DWG标138×38孔距、距边6；复制的参考模型与图纸四角圆心归算为X=6/144、Y=6/44，得到138×38且边距6；三维的四个底部M6盲孔即在此四点上。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"矛盾尺寸已按用户确认处理：右视图底部“28”不采用图线30.046，主面孔的Ø4.8直段终点改到距Y=50面向内28 mm（Y=22），再以锥尖收口；三维回读该退刀/直段坐标符合28。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"深度链复核：M20口尺寸20，18为从顶面到退刀槽底的总深（Z50→32），2×Ø21退刀槽高3（Z35→32）；下接Ø7.9锥过渡到Ø4.8，锥角约60°，与图中Ø7.9、Ø4.8、60°标注相符。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"端口数量与位置复核：三维上表面2个M20×1.5-6H、主视图所对应150×50面2个UNF大孔、前后两个50×50端面各1个，合计六只主端口；位置与用户更正后的布置及参考三维截图一致。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"4-M6安装孔为四角底部盲孔、不是通孔；Ø5底孔直段约16并带钻尖到18，对应图注“15”的螺纹深度与图纸钻尖示形，孔距138×38；无对角错位。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"2-Ø2工艺孔共4处：图上中心为(14,25.5)、(136,25.5)、(30,35)、(120,35)；三维按主视方向从Y=50面钻Ø2到相邻端孔/退刀槽腔体即止，不穿出背面，符合讨论方案。\"},{\"category\":\"holes\",\"status\":\"minor\",\"detail\":\"螺纹按用户允许的装饰螺纹线/简化阶梯孔径表达：4-UNF3/4-16与2-M20×1.5-6H未生成真实螺旋牙型，退刀槽和Ø7.9→Ø4.8阶梯孔几何已建；海报READING NOTE已显著写明“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，记minor。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"等轴测和正/俯/右三向外形对照：150×50×50长方块、外面C1倒角、上表面2孔、正面2孔并带4个Ø2小孔、两端各1孔、底部四角4个M6；无多余凸台/错位，总体外观与用户给的参考截图一致。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"拓扑一致性：SolidWorks由STEP导入后为单一实体，95面、207边，体积340.65 cm³（原包络375 cm³的90.8%），无散体、无破面导致的异常；模型为几何实体表达，颜色只是海报显示。\"},{\"category\":\"annotations\",\"status\":\"matched\",\"detail\":\"自动海报的READING NOTE已显著标注“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，并列出端口分组、4-M6深15、28按标注、Ø2通邻孔；同时manifest的drawing_notes也保留了用户确认项。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"图纸其余通用文字（SUS304材质、去尖角毛刺、未注倒角1×30°、螺纹倒角至螺口、GB/T1804-f）没有在自动海报的简短READING NOTE中全部重排（材料仅写以图纸为准）；无错写，但覆盖不全，记minor。\"}]"
+        },
+        {
+          "n": 2,
+          "iteration": 3,
+          "pass": 2,
+          "at": "2026-12-23T09:31:55.931Z",
+          "score": 90.3,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "第2轮改用三向投影+包络闭合复核：DWG主视150×50、右视50×50；本轮海报三向视口显示150×50、150×50、50×50。按包络150×50×50=375.0 cm³，SolidWorks实测体积340.65 cm³，材料占90.8%、去除34.35 cm³，无整体缩放或破面迹象，与外形尺寸一致。"
+            },
+            {
+              "category": "holes",
+              "status": "minor",
+              "detail": "第2轮从等轴测和三向视口点孔：上面2个带同心台阶的M20口、正面2个带Ø7.9/Ø4.8同心阶的UNF大孔及4个Ø2小孔、右端面1个UNF同心口（左端应对称）、底部四角4-M6；与用户发来的三维参考图布局一致且轮廓无多余孔。内螺纹仍用阶梯孔径+退刀槽简化，未建螺旋牙，故记minor（海报已显著注明）。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "第2轮外观复核：等轴测、正视、俯视、右侧视的150×50×50长方块轮廓、C1外棱倒角、表面开口位置和大小层级与DWG及用户确认的三维外观相符；为单一实体95面207边，无飞边、凸台、开裂或明显破面。颜色仅为海报配色，不是材料声明。"
+            },
+            {
+              "category": "annotations",
+              "status": "matched",
+              "detail": "第2轮核对自动海报READING NOTE文字：已显著写入“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，并标明4-UNF×4（前2+两端各1）、2-M20×2顶面、4-M6深15、28按标注、Ø2通邻孔；关键确认项没有再写反或写错。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "第2轮再查图纸通用注释：SUS304材质、去尖角毛刺、未注倒角1×30°、螺纹倒角至螺口、未注尺寸公差GB/T1804 f级未在自动海报的简短READING NOTE中逐条复排（仅写以图纸为准）；没有错标，但覆盖不全，维持minor。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\高压六通.dwg",
+              "name": "高压六通.dwg",
+              "ext": "dwg",
+              "bytes": 108260,
+              "sha256": "dc5a5edad63caa70a53fe6a7a8bc15a17b2d1592a9f256fcb4f1f75cd021cc2b"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"第2轮改用三向投影+包络闭合复核：DWG主视150×50、右视50×50；本轮海报三向视口显示150×50、150×50、50×50。按包络150×50×50=375.0 cm³，SolidWorks实测体积340.65 cm³，材料占90.8%、去除34.35 cm³，无整体缩放或破面迹象，与外形尺寸一致。\"},{\"category\":\"holes\",\"status\":\"minor\",\"detail\":\"第2轮从等轴测和三向视口点孔：上面2个带同心台阶的M20口、正面2个带Ø7.9/Ø4.8同心阶的UNF大孔及4个Ø2小孔、右端面1个UNF同心口（左端应对称）、底部四角4-M6；与用户发来的三维参考图布局一致且轮廓无多余孔。内螺纹仍用阶梯孔径+退刀槽简化，未建螺旋牙，故记minor（海报已显著注明）。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"第2轮外观复核：等轴测、正视、俯视、右侧视的150×50×50长方块轮廓、C1外棱倒角、表面开口位置和大小层级与DWG及用户确认的三维外观相符；为单一实体95面207边，无飞边、凸台、开裂或明显破面。颜色仅为海报配色，不是材料声明。\"},{\"category\":\"annotations\",\"status\":\"matched\",\"detail\":\"第2轮核对自动海报READING NOTE文字：已显著写入“螺纹简化：阶梯孔径+退刀槽，非真实螺旋牙型”，并标明4-UNF×4（前2+两端各1）、2-M20×2顶面、4-M6深15、28按标注、Ø2通邻孔；关键确认项没有再写反或写错。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"第2轮再查图纸通用注释：SUS304材质、去尖角毛刺、未注倒角1×30°、螺纹倒角至螺口、未注尺寸公差GB/T1804 f级未在自动海报的简短READING NOTE中逐条复排（仅写以图纸为准）；没有错标，但覆盖不全，维持minor。\"}]"
+        }
+      ],
+      "reviews": [
+        {
+          "at": "2026-12-23T10:43:32.482Z",
+          "approved": false,
+          "feedback": "用户看候选后：大致模型和打孔都没有问题，但四个Ø2工艺孔多余，应按用户要求全部删除、一个不留；螺纹孔不要只留普通简化孔口，要在SolidWorks用“插入→注解→装饰螺纹线”做出装饰螺纹线效果，以后螺纹都可以这么处理。修好后发用户再看。"
+        }
+      ],
+      "status": "changes_requested",
+      "method_id": null,
+      "stepPath": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "updatedAt": "2026-12-23T10:43:32.482Z"
+    },
+    {
+      "id": "part-0cb1e58f7a",
+      "title": "高压六通",
+      "createdAt": "2026-12-23T10:46:56.184Z",
+      "currentIteration": 4,
+      "iterations": [
+        {
+          "n": 1,
+          "at": "2026-12-23T10:46:56.184Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "0cb1e58f7a7592722c560609f2ee1ef4ab83593a3c7c99a96148472d5b26b459",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340846.1726898647,
+            "surface_area_mm2": 44712.768879937874,
+            "centroid_mm": [
+              75.00000115491028,
+              24.54862632560538,
+              24.86792260697174
+            ],
+            "volume_cm3": 340.846,
+            "surface_area_cm2": 447.128,
+            "faces": 91,
+            "edges": 177,
+            "sladprt_save_return": 1,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "修订：四个Ø2工艺孔按用户意见全部删除；螺纹用SolidWorks 插入→注解→装饰螺纹线；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "修订：四个Ø2工艺孔按用户意见全部删除；螺纹用SolidWorks 插入→注解→装饰螺纹线；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-23T10:51:53.097Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "0cb1e58f7a7592722c560609f2ee1ef4ab83593a3c7c99a96148472d5b26b459",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340846.17268986464,
+            "surface_area_mm2": 44712.768879937874,
+            "centroid_mm": [
+              75.00000115491028,
+              24.548626325605383,
+              24.867922606971742
+            ],
+            "volume_cm3": 340.846,
+            "surface_area_cm2": 447.128,
+            "faces": 91,
+            "edges": 177,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "修订：四个Ø2工艺孔按用户意见全部删除；螺纹用SolidWorks 插入→注解→装饰螺纹线；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "修订：四个Ø2工艺孔按用户意见全部删除；螺纹用SolidWorks 插入→注解→装饰螺纹线；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-23T11:10:21.141Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "0cb1e58f7a7592722c560609f2ee1ef4ab83593a3c7c99a96148472d5b26b459",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340846.17268986464,
+            "surface_area_mm2": 44712.768879937874,
+            "centroid_mm": [
+              75.00000115491028,
+              24.548626325605383,
+              24.867922606971735
+            ],
+            "volume_cm3": 340.846,
+            "surface_area_cm2": 447.128,
+            "faces": 91,
+            "edges": 177,
+            "cosmetic_threads_added": [
+              "M20-top-left",
+              "M20-top-right",
+              "UNF-main-left",
+              "UNF-main-right",
+              "UNF-end-left",
+              "UNF-end-right",
+              "M6-1",
+              "M6-2",
+              "M6-3",
+              "M6-4"
+            ],
+            "cosmetic_thread_count": 10,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+        },
+        {
+          "n": 4,
+          "at": "2026-12-23T11:15:24.986Z",
+          "theme": "indigo",
+          "title": "高压六通",
+          "artifacts": {
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "poster_png": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.png",
+            "poster_jpg": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通_结构海报.jpg",
+            "manifest": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\manifest.json",
+            "poster_html": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\poster.html",
+            "views": [
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\hero_render.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_front.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_top.png",
+              "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\view_right.png"
+            ]
+          },
+          "geometry": {
+            "title": "高压六通",
+            "source_step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+            "source_hash": "0cb1e58f7a7592722c560609f2ee1ef4ab83593a3c7c99a96148472d5b26b459",
+            "renderer": "SolidWorks 2027",
+            "solid_bodies": 1,
+            "document_type": "part",
+            "box_native": [
+              -4.1078251911130004e-18,
+              -2.109423746788e-18,
+              -2.109423746788e-18,
+              0.15,
+              0.05,
+              0.05
+            ],
+            "extents_xyz_mm": [
+              150,
+              50,
+              50
+            ],
+            "extents_mm": [
+              150,
+              50,
+              50
+            ],
+            "volume_mm3": 340846.17268986464,
+            "surface_area_mm2": 44712.768879937874,
+            "centroid_mm": [
+              75.00000115491027,
+              24.548626325605383,
+              24.867922606971735
+            ],
+            "volume_cm3": 340.846,
+            "surface_area_cm2": 447.128,
+            "faces": 91,
+            "edges": 177,
+            "cosmetic_threads_added": [
+              "M20-top-left",
+              "M20-top-right",
+              "UNF-main-left",
+              "UNF-main-right",
+              "UNF-end-left",
+              "UNF-end-right",
+              "M6-1",
+              "M6-2",
+              "M6-3",
+              "M6-4"
+            ],
+            "cosmetic_thread_count": 10,
+            "sladprt_save_return": 0,
+            "native_model": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\高压六通.SLDPRT",
+            "bucket": "elongated",
+            "theme": "indigo",
+            "theme_label": "靛蓝银雾",
+            "theme_label_en": "INDIGO & SILVER",
+            "auto_chosen_theme": "indigo",
+            "drawing_notes": "修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+          },
+          "drawing_files": [
+            "C:\\Users\\ASUS\\Desktop\\高压六通.dwg"
+          ],
+          "drawing_notes": "修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）；4-UNF×4=前2+两端各1；2-M20×2顶面；4-M6深15；28按标注。"
+        }
+      ],
+      "audits": [
+        {
+          "n": 1,
+          "iteration": 4,
+          "pass": 1,
+          "at": "2026-12-23T11:16:18.674Z",
+          "score": 97.8,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "修订后第1轮数值复核：DWG外廓150/50/50；SolidWorks实测包络150×50×50 mm，91面177边，体积340.846 cm³、表面积447.128 cm²，整体尺寸未受修订影响，全部一致。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "孔位坐标复核：主视图两UNF中心X=30/120、Z=16；顶面两M20中心X=30/120、Y=25；两端50×50端面孔中心Y=25、Z=25.5；底角4-M6圆心X=6/144、Y=6/44，孔距138×38、边距6；与DWG对应尺寸一致。"
+            },
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "按用户确认的“28优先于测得30.046”：主面孔Ø4.8直段终点在距Y=50面向内28 mm（Y=22），随后锥尖收口；模型几何按该值改变。另M20总深18=Z50→32、退刀槽高程3、Ø7.9→Ø4.8与约60°锥过渡均保持。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "修订重点核验：上一版有4个Ø2工艺孔，按用户意见本轮全部删除一个不留。重开最终SLDPRT后，正视/俯视图无四个小圆点，拓扑无对应Ø2孔圆柱面；总面数95→91、边207→177，体积340.650→340.846 cm³，符合去掉4个多余实体孔。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "六通主端口仍为：顶面2个M20×1.5-6H，150×50主面2个UNF，两个50×50端面各1个UNF，合计4-UNF3/4-16+2-M20；4-M6四角盲孔仍按深15/孔距138×38存在，未变。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "按L004通用规则，重开最终SLDPRT并用FeatureManager递归遍历，确认MBimport下有10个CosmeticThread子特征（编号1..10）；覆盖2个M20、4个UNF、4个M6的全部螺纹孔口。重开文件的三维视图逐孔可见装饰螺纹线条纹，说明不是仅标注文字。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "修订后等轴测重新打开文件截图：6个可见主端口（顶2、主面2、右端1、左端1）及背面四角4个M6孔均带装饰螺纹线阴影条纹；先前四个Ø2多余小孔已消失；150×50×50长方块、C1外棱倒角、外形及孔位层级未变。"
+            },
+            {
+              "category": "annotations",
+              "status": "matched",
+              "detail": "海报READING NOTE已改为“修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）…”。manifest的cosmetic_thread_count=10且列出10个孔位名；版面显示修订说明。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "通用技术要求SUS304、GB/T1804-f、未注倒角1×30°、去毛刺等仍未在自动海报的短READING NOTE中逐条复排（只写以图纸为准），维持覆盖不足的minor；无数值错写。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\高压六通.dwg",
+              "name": "高压六通.dwg",
+              "ext": "dwg",
+              "bytes": 108260,
+              "sha256": "dc5a5edad63caa70a53fe6a7a8bc15a17b2d1592a9f256fcb4f1f75cd021cc2b"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"修订后第1轮数值复核：DWG外廓150/50/50；SolidWorks实测包络150×50×50 mm，91面177边，体积340.846 cm³、表面积447.128 cm²，整体尺寸未受修订影响，全部一致。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"孔位坐标复核：主视图两UNF中心X=30/120、Z=16；顶面两M20中心X=30/120、Y=25；两端50×50端面孔中心Y=25、Z=25.5；底角4-M6圆心X=6/144、Y=6/44，孔距138×38、边距6；与DWG对应尺寸一致。\"},{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"按用户确认的“28优先于测得30.046”：主面孔Ø4.8直段终点在距Y=50面向内28 mm（Y=22），随后锥尖收口；模型几何按该值改变。另M20总深18=Z50→32、退刀槽高程3、Ø7.9→Ø4.8与约60°锥过渡均保持。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"修订重点核验：上一版有4个Ø2工艺孔，按用户意见本轮全部删除一个不留。重开最终SLDPRT后，正视/俯视图无四个小圆点，拓扑无对应Ø2孔圆柱面；总面数95→91、边207→177，体积340.650→340.846 cm³，符合去掉4个多余实体孔。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"六通主端口仍为：顶面2个M20×1.5-6H，150×50主面2个UNF，两个50×50端面各1个UNF，合计4-UNF3/4-16+2-M20；4-M6四角盲孔仍按深15/孔距138×38存在，未变。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"按L004通用规则，重开最终SLDPRT并用FeatureManager递归遍历，确认MBimport下有10个CosmeticThread子特征（编号1..10）；覆盖2个M20、4个UNF、4个M6的全部螺纹孔口。重开文件的三维视图逐孔可见装饰螺纹线条纹，说明不是仅标注文字。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"修订后等轴测重新打开文件截图：6个可见主端口（顶2、主面2、右端1、左端1）及背面四角4个M6孔均带装饰螺纹线阴影条纹；先前四个Ø2多余小孔已消失；150×50×50长方块、C1外棱倒角、外形及孔位层级未变。\"},{\"category\":\"annotations\",\"status\":\"matched\",\"detail\":\"海报READING NOTE已改为“修订：4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）…”。manifest的cosmetic_thread_count=10且列出10个孔位名；版面显示修订说明。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"通用技术要求SUS304、GB/T1804-f、未注倒角1×30°、去毛刺等仍未在自动海报的短READING NOTE中逐条复排（只写以图纸为准），维持覆盖不足的minor；无数值错写。\"}]"
+        },
+        {
+          "n": 2,
+          "iteration": 4,
+          "pass": 2,
+          "at": "2026-12-23T11:16:33.356Z",
+          "score": 97.8,
+          "checks": [
+            {
+              "category": "dimensions",
+              "status": "matched",
+              "detail": "修订后第2轮改用“删除前后差值+三视外廓”交叉复核：去掉4个Ø2小孔后体积由340.650升至340.846 cm³（+196.5 mm³），面/边由95/207降为91/177；包络仍150×50×50（原375 cm³填充率90.9%），三视口150×50、150×50、50×50一致，无缩放、缺失或新增外凸。"
+            },
+            {
+              "category": "holes",
+              "status": "matched",
+              "detail": "第2轮从重开后的真实SolidWorks渲染复核：漫画式四小孔已全部消失；等轴测图里顶面2个M20、主面2个UNF和右端1个UNF的孔内均可见一圈圈装饰螺纹线条纹；左端视图左端1个UNF可见、*Back视底的四个角M6孔各带装饰螺纹线。FeatureManager递归计数10个CosmeticThread（1..10），与6主螺纹口+4M6对应。"
+            },
+            {
+              "category": "appearance",
+              "status": "matched",
+              "detail": "第2轮外观复核：修订后海报hero和等轴测截图显示装饰螺纹线纹理（M20×1.5、UNF3/4-16、M6），无上一轮的四个Ø2小孔/凸点；长方块轮廓、C1外棱倒角、六通主口的分布和大小层级与DWG及用户参考外观一致，单实体91面177边，无异常增删几何。"
+            },
+            {
+              "category": "annotations",
+              "status": "matched",
+              "detail": "第2轮逐条核对海报READING NOTE和manifest：已明确写“4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）”；清单cosmetic_thread_count=10，与重开后FeatureManager的10个CosmeticThread相符。"
+            },
+            {
+              "category": "annotations",
+              "status": "minor",
+              "detail": "图纸通用注释（SUS304、GB/T1804-f、未注倒角1×30°、螺纹倒角至螺口、去毛刺）仍未全部进入自动版海报短注，只写以图纸为准；无错写但说明覆盖不足，仍按规则记minor。"
+            }
+          ],
+          "drawing_files": [
+            {
+              "path": "C:\\Users\\ASUS\\Desktop\\高压六通.dwg",
+              "name": "高压六通.dwg",
+              "ext": "dwg",
+              "bytes": 108260,
+              "sha256": "dc5a5edad63caa70a53fe6a7a8bc15a17b2d1592a9f256fcb4f1f75cd021cc2b"
+            }
+          ],
+          "fingerprint": "[{\"category\":\"dimensions\",\"status\":\"matched\",\"detail\":\"修订后第2轮改用“删除前后差值+三视外廓”交叉复核：去掉4个Ø2小孔后体积由340.650升至340.846 cm³（+196.5 mm³），面/边由95/207降为91/177；包络仍150×50×50（原375 cm³填充率90.9%），三视口150×50、150×50、50×50一致，无缩放、缺失或新增外凸。\"},{\"category\":\"holes\",\"status\":\"matched\",\"detail\":\"第2轮从重开后的真实SolidWorks渲染复核：漫画式四小孔已全部消失；等轴测图里顶面2个M20、主面2个UNF和右端1个UNF的孔内均可见一圈圈装饰螺纹线条纹；左端视图左端1个UNF可见、*Back视底的四个角M6孔各带装饰螺纹线。FeatureManager递归计数10个CosmeticThread（1..10），与6主螺纹口+4M6对应。\"},{\"category\":\"appearance\",\"status\":\"matched\",\"detail\":\"第2轮外观复核：修订后海报hero和等轴测截图显示装饰螺纹线纹理（M20×1.5、UNF3/4-16、M6），无上一轮的四个Ø2小孔/凸点；长方块轮廓、C1外棱倒角、六通主口的分布和大小层级与DWG及用户参考外观一致，单实体91面177边，无异常增删几何。\"},{\"category\":\"annotations\",\"status\":\"matched\",\"detail\":\"第2轮逐条核对海报READING NOTE和manifest：已明确写“4个Ø2工艺孔按用户意见全部删除；10个螺纹孔全部用SolidWorks 插入→注解→装饰螺纹线（M20×1.5-6H、3/4-16 UNF-2B、M6×1.0-6H）”；清单cosmetic_thread_count=10，与重开后FeatureManager的10个CosmeticThread相符。\"},{\"category\":\"annotations\",\"status\":\"minor\",\"detail\":\"图纸通用注释（SUS304、GB/T1804-f、未注倒角1×30°、螺纹倒角至螺口、去毛刺）仍未全部进入自动版海报短注，只写以图纸为准；无错写但说明覆盖不足，仍按规则记minor。\"}]"
+        }
+      ],
+      "reviews": [
+        {
+          "at": "2026-12-23T11:56:36.352Z",
+          "approved": true,
+          "feedback": "",
+          "method_id": "M002"
+        }
+      ],
+      "status": "approved",
+      "method_id": "M002",
+      "stepPath": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "updatedAt": "2026-12-23T11:56:36.352Z",
+      "approvedAt": "2026-12-23T11:56:36.352Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "R-187a2c71",
+      "at": "2026-12-23T07:22:52.668Z",
+      "part_id": "part-ea480636a6",
+      "iteration": 1,
+      "title": "密封块",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\密封块2026-8-20.step",
+      "theme": "copper",
+      "step_bytes": 377733,
+      "extents_mm": [
+        120,
+        120,
+        128
+      ],
+      "volume_cm3": 866.806,
+      "solid_bodies": 1,
+      "faces": 195,
+      "edges": 390
+    },
+    {
+      "id": "R-496ed41b",
+      "at": "2026-12-23T09:25:41.283Z",
+      "part_id": "part-babafef76a",
+      "iteration": 1,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 353357,
+      "extents_mm": [
+        0.15,
+        0.05,
+        0.05
+      ],
+      "volume_cm3": 0,
+      "solid_bodies": 1,
+      "faces": 95,
+      "edges": 207
+    },
+    {
+      "id": "R-a0c908b3",
+      "at": "2026-12-23T09:28:41.375Z",
+      "part_id": "part-babafef76a",
+      "iteration": 2,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 353357,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.65,
+      "solid_bodies": 1,
+      "faces": 95,
+      "edges": 207
+    },
+    {
+      "id": "R-a7583b86",
+      "at": "2026-12-23T09:30:59.328Z",
+      "part_id": "part-babafef76a",
+      "iteration": 3,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 353357,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.65,
+      "solid_bodies": 1,
+      "faces": 95,
+      "edges": 207
+    },
+    {
+      "id": "R-80e652c1",
+      "at": "2026-12-23T10:46:56.184Z",
+      "part_id": "part-0cb1e58f7a",
+      "iteration": 1,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 260407,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.846,
+      "solid_bodies": 1,
+      "faces": 91,
+      "edges": 177
+    },
+    {
+      "id": "R-73c4e4bc",
+      "at": "2026-12-23T10:51:53.097Z",
+      "part_id": "part-0cb1e58f7a",
+      "iteration": 2,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 260407,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.846,
+      "solid_bodies": 1,
+      "faces": 91,
+      "edges": 177
+    },
+    {
+      "id": "R-5405c6c2",
+      "at": "2026-12-23T11:10:21.141Z",
+      "part_id": "part-0cb1e58f7a",
+      "iteration": 3,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 260407,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.846,
+      "solid_bodies": 1,
+      "faces": 91,
+      "edges": 177
+    },
+    {
+      "id": "R-d5896f9c",
+      "at": "2026-12-23T11:15:24.986Z",
+      "part_id": "part-0cb1e58f7a",
+      "iteration": 4,
+      "title": "高压六通",
+      "step": "C:\\Users\\ASUS\\Documents\\deepseek-harness\\default-workspace\\高压六通_三维工坊\\high_pressure_sixway_rebuilt.step",
+      "theme": "indigo",
+      "step_bytes": 260407,
+      "extents_mm": [
+        150,
+        50,
+        50
+      ],
+      "volume_cm3": 340.846,
+      "solid_bodies": 1,
+      "faces": 91,
+      "edges": 177
+    }
+  ],
+  "pendingFeedback": [],
+  "intakes": [
+    {
+      "id": "intake-d5691955a1bcc1d4",
+      "key": "d5691955a1bcc1d4",
+      "drawing_files": [
+        {
+          "path": "C:\\Users\\ASUS\\Desktop\\川大项目图纸\\密封块试压组件2026-8-20\\密封块2026-8-20.dwg",
+          "name": "密封块2026-8-20.dwg",
+          "ext": "dwg",
+          "bytes": 115873,
+          "sha256": "c0a2732facb96f13552b3a420d7aac88b4a3c890ef1b51e2ea3025db24354930"
+        }
+      ],
+      "status": "ready_to_model",
+      "pending_questions": [],
+      "understood": "已读密封块2026-8-20 DWG：回转体密封块，最大外径Ø120、总高128；外圆双密封槽槽根Ø110、槽宽7.7×槽深5.0、中心距27；下端面环形槽Ø80×3.5；上端M48×2、中段M20×1.5、下端M60×2及中心Ø5孔。材料17-4PH，28–32 HRC，数量04。此前已按此图核对并建立三维模型；本例用于插件历史已生成候选的补读图登记。",
+      "history": [
+        {
+          "at": "2026-12-23T07:27:11.359Z",
+          "status": "ready_to_model",
+          "question_count": 0,
+          "resolved_from_user": ""
+        }
+      ],
+      "answers_history": [],
+      "createdAt": "2026-12-23T07:27:11.359Z",
+      "updatedAt": "2026-12-23T07:27:11.359Z"
+    },
+    {
+      "id": "intake-14651430b67c001d",
+      "key": "14651430b67c001d",
+      "drawing_files": [
+        {
+          "path": "C:\\Users\\ASUS\\Desktop\\高压六通.dwg",
+          "name": "高压六通.dwg",
+          "ext": "dwg",
+          "bytes": 108260,
+          "sha256": "dc5a5edad63caa70a53fe6a7a8bc15a17b2d1592a9f256fcb4f1f75cd021cc2b"
+        }
+      ],
+      "status": "ready_to_model",
+      "pending_questions": [],
+      "understood": "高压六通 DWG：HP2025-4-6T，SUS304，1:1.5，150×50×50；去毛刺、未注倒角1×30°、螺纹倒角至螺口、GB1804-f。已确认：28以标注为准；2×Ø21=两处M20×1.5孔底退刀槽；螺纹按2B且可用装饰螺纹线；4-M6四角固定用盲孔深15，孔距138×38、边距6，从底面进入。端口：4-UNF3/4-16＝主视图150×50正面2只 + 两个50×50端面各1只；2-M20×1.5-6H＝顶面2只；用户发来三维参考截图确认此布局。2-Ø2工艺孔建议按主视方向工艺退刀/排气孔，做到与相邻孔道/孔底接通为止。旧模型只参考。读图无疑问，可开始建模。",
+      "history": [
+        {
+          "at": "2026-12-23T08:34:16.060Z",
+          "status": "questions_for_user",
+          "question_count": 6,
+          "resolved_from_user": ""
+        },
+        {
+          "at": "2026-12-23T08:37:06.779Z",
+          "status": "questions_for_user",
+          "question_count": 4,
+          "resolved_from_user": "用户答复：①右视图底部28按图纸标注28为准（不是旧标注；后续按标注28定位该内部端点）。②2xØ21 是孔下面的退刀槽；我理解为两处 M20×1.5-6H 螺纹孔底下的退刀槽，按文字Ø21标注优先，若理解错请纠正。"
+        },
+        {
+          "at": "2026-12-23T08:39:39.141Z",
+          "status": "questions_for_user",
+          "question_count": 4,
+          "resolved_from_user": "用户答复：第3项：“是，螺纹可以使用装饰螺纹线，6个端口分别是上面两个右边最长边两个，前后50*50两个”。我记下：螺纹按2B、允许装饰螺纹线简化；六个端口布局为上2、右侧最长边2、前后50×50各1（待确认与图中各圆的对应）。另此前答复：28以标注为准；2xØ21为孔下面退刀槽。"
+        },
+        {
+          "at": "2026-12-23T08:49:46.281Z",
+          "status": "questions_for_user",
+          "question_count": 2,
+          "resolved_from_user": "用户更正与答复：端口方面——50×50前后两个面是4-UNF3/4-16；另说6个孔一样大只是位置不同。4-M6不是通孔，用于固定，深度主视图标15；旧模型可参考。2-Ø2工艺孔：用户认为从主视图方向钻，倾向是退刀，征询我方建议。"
+        },
+        {
+          "at": "2026-12-23T08:56:53.858Z",
+          "status": "questions_for_user",
+          "question_count": 1,
+          "resolved_from_user": "用户更正：“各一个”指两个50×50端面各1个4-UNF；可参考旧模型的3D外观，与图纸差不多；并强调前面说“6个孔一样大”是口误，已在上一轮纠正。用户还说明图纸表达的是主视图两个、上面两个。"
+        },
+        {
+          "at": "2026-12-23T08:57:54.407Z",
+          "status": "ready_to_model",
+          "question_count": 0,
+          "resolved_from_user": "用户发来参考模型三维截图并说“主视图和最下面的孔大致就是这个样子，你对着图纸看一下”。截图确认：150×50正面有2只大圆孔、顶面2只、左侧50×50端面1只（右侧端面对称1只）；另一张显示底部四角4-M6小孔。结合用户上轮更正，确认：4-UNF3/4-16＝主视图正面2只 + 前后50×50端面各1只；2-M20×1.5-6H＝顶面2只；4-M6四角为底面盲螺孔；6个孔不一样大（此前“一样大”已撤回）。"
+        }
+      ],
+      "answers_history": [
+        {
+          "at": "2026-12-23T08:57:54.407Z",
+          "answers": "用户发来参考模型三维截图并说“主视图和最下面的孔大致就是这个样子，你对着图纸看一下”。截图确认：150×50正面有2只大圆孔、顶面2只、左侧50×50端面1只（右侧端面对称1只）；另一张显示底部四角4-M6小孔。结合用户上轮更正，确认：4-UNF3/4-16＝主视图正面2只 + 前后50×50端面各1只；2-M20×1.5-6H＝顶面2只；4-M6四角为底面盲螺孔；6个孔不一样大（此前“一样大”已撤回）。"
+        }
+      ],
+      "createdAt": "2026-12-23T08:34:16.060Z",
+      "updatedAt": "2026-12-23T08:57:54.407Z"
+    }
+  ]
+}
