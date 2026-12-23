@@ -19,7 +19,7 @@
 - 待获得远程 URL 后，本目录初始化 Git 提交并投送远端；再用两个克隆模拟 A/B 验证：A learn/review → push → B pull 可见；B review → push → A pull 可见。
 
 ## 验证记录
-- 目前只完成本地 staging 文件与 Git 提交；远程发布和跨机验证尚未执行（没有远端/凭据）。
+- 本地 staging 与双克隆验证已完成（见下）；公开/跨机 hosted remote 发布仍待用户提供 URL 与凭据。
 
 ## 本地双克隆同步验证（已通过）
 - 已将 staging 仓库克隆到临时 bare remote；建立 machineA 与 machineB 两个独立 clone。
