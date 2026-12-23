@@ -20,3 +20,11 @@
 
 ## 验证记录
 - 目前只完成本地 staging 文件与 Git 提交；远程发布和跨机验证尚未执行（没有远端/凭据）。
+
+## 本地双克隆同步验证（已通过）
+- 已将 staging 仓库克隆到临时 bare remote；建立 machineA 与 machineB 两个独立 clone。
+- 把工坊 memory.json 复制到 clone 的 playbook/ 并设置 CAD_ATELIER_MEMORY_PATH。
+- A 用真实插件 `learn` 写入 L006/revision30 → commit → push；B pull 后真实 memory 模块读到 revision30 和新规则（A→B 通过）。
+- B 再写入新的 L007/revision31 → commit → push；A pull 后读到 revision31 和两条规则（B→A 通过）。
+- 证据：`高压六通_读图证据/git_sync_test/TEST_RESULT.json` 和两个 clone 内的 `playbook/memory.json`。
+- 局限：这是本机文件传输层的成功验证；可公开/跨机访问的 hosted remote URL、凭据和实际权限尚未提供，还没有把仓库推送出去。
