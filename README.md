@@ -1,4 +1,4 @@
-# CAD Atelier｜STEP 三维模型工坊 · v1.3.0
+# CAD Atelier｜STEP 三维模型工坊 · v1.4.0
 
 一个安装在 DSH **desktop** profile 的专属 Host 插件，把「二维图先读懂 → 生成 SolidWorks 原生与结构海报 → 图纸自检 → 用户验收 → 方法入库」做成有状态、可审核、可长期更新的工作流。
 
@@ -62,3 +62,12 @@
 ## 移植给其他 AI
 
 打包件：`CAD_Atelier_Plugin_v1.3.0.zip`（工作区根）。解压后读包根 `AI_INSTALL_PROMPT.md`；给用户的粘贴语在 `SEND_TO_OTHER_AI.md`，另有 `START_HERE_用户说明.txt`。该包是 DSH Host 插件（需要对方有 DSH 的 plugin_manager），不是任意 AI 平台都能直接加载的通用插件；非 DSH 环境需要另行适配。安装包的发种子含 10 条原则与已认可的 M001 密封块方法（rev 1 起步）；本机私有记忆不会自动跨设备同步，可人工发送 memory.json 审查。
+
+
+## v1.4.0 修订（staging）
+
+- 修正 SolidWorks API SI 单位：GetPartBox/GetMassProperties 的米制结果换算为毫米后再写海报与清单，避免 150 mm 被写成 0.15 mm。
+- 修正重跑同路径时旧 SLDPRT 仍被 SolidWorks 打开：新一轮先关闭本工坊同名候选并移除旧文件；SaveAs3 返回非0即报错，不再把旧文件当新候选。
+- 强制 L004 装饰螺纹线：STEP 导入、测量后在保存/截图前，自动为 2×M20×1.5-6H、4×3/4-16 UNF-2B、4×M6 的孔口调用 IFeatureManager.InsertCosmeticThread3（深入视图方向后选边），共10个 CosmeticThread；保存后重开文件复核原生特征与渲染线纹。
+- 保存后重新打开刚保存的原生文件再截图，确保装饰螺纹效果进入海报和视图。
+- 新增加工偏好：对本例4个Ø2工艺孔，用户判定全部删除，不能擅自把工艺孔画成实体小孔。

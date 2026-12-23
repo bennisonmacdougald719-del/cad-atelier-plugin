@@ -45,6 +45,19 @@ def _shots(plugin_dir, step_path, native_path, stats, log):
     shutil.copyfile(step_path,ascii_step)
     model=None; title=None
     try:
+        # A previous candidate with the same native_path can still be open. SaveAs3 then
+        # returns non-zero and silently leaves an OLD SLDPRT on disk. Close that own stale
+        # document and remove the old file before importing the new revision.
+        try:
+            for d0 in dyn.GetDocuments:
+                try:
+                    if os.path.normcase(os.path.abspath(str(d0.GetPathName))) == os.path.normcase(os.path.abspath(native_path)):
+                        odd_title=str(d0.GetTitle); z.CloseDoc(odd_title); log('Closed stale candidate document before revision: '+odd_title)
+                except Exception as e0: log('stale doc close warning: '+repr(e0))
+        except Exception as e0: log('stale doc scan warning: '+repr(e0))
+        if os.path.isfile(native_path):
+            try: os.remove(native_path); log('Removed stale native file before saving revision')
+            except Exception as e0: log('stale native remove warning: '+repr(e0))
         imp=z.GetImportFileData(ascii_step)
         log('Importing STEP via LoadFile4...')
         res=z.LoadFile4(ascii_step,'r',imp,0)
@@ -76,11 +89,21 @@ def _shots(plugin_dir, step_path, native_path, stats, log):
         stats['volume_cm3']=round(stats['volume_mm3']/1000.0,3); stats['surface_area_cm2']=round(stats['surface_area_mm2']/100.0,3)
         stats['faces']=len(b.GetFaces() or ()); stats['edges']=len(b.GetEdges() or ())
         log('Measured: '+json.dumps({k:stats[k] for k in ['extents_xyz_mm','volume_mm3','surface_area_mm2','faces','edges']},ensure_ascii=False))
+        # L004: add SolidWorks decorative threads (Insert > Annotations > Cosmetic Thread) before saving/screenshots.
+        from cosmetic_threads import add_cosmetic_threads
+        added_threads=add_cosmetic_threads(model,b,mod,log)
+        stats['cosmetic_threads_added']=added_threads; stats['cosmetic_thread_count']=len(added_threads)
+        log('Cosmetic threads added: '+str(len(added_threads)))
         # native save before any camera changes
         log('Saving native SLDPRT...')
         rc=model.SaveAs3(native_path,0,1)
-        if not (os.path.isfile(native_path) and os.path.getsize(native_path)>1000): raise RuntimeError('SaveAs3 did not create the SLDPRT (return '+str(rc)+')')
+        if int(rc)!=0 or not (os.path.isfile(native_path) and os.path.getsize(native_path)>1000): raise RuntimeError('SaveAs3 did not create the SLDPRT (return '+str(rc)+')')
         stats['sladprt_save_return']=int(rc)
+        # Reopen our saved native model: the just-edited session can hide cosmetic-thread shading
+        # in SaveBMP; a fresh open shows the inserted decorative threads (verified in testing).
+        oldtitle=str(model.GetTitle()); z.CloseDoc(oldtitle); log('Reopened saved native model for post-cosmetic screenshots: closed '+oldtitle)
+        res2=z.OpenDoc6(native_path,1,1,'',0,0); model=res2[0] if isinstance(res2,tuple) else res2
+        if model is None: raise RuntimeError('Could not reopen saved native SLDPRT for screenshots')
         views=[('iso','*Isometric',7),('front','*Front',1),('right','*Right',4),('top','*Top',5)]
         shots={}
         for key,viewname,vid in views:
