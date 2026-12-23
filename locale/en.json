@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CAD Atelier",
+    "description": "CAD Atelier turns a local STEP into a SolidWorks native part and an auto art-directed structure poster, with a drawing-first, audited learning loop: first inspect the real DWG/PDF/DXF via cad_atelier_intake (raise questions and wait; only ready_to_model allows modeling); then generate a candidate with cad_atelier; before delivery, record two distinct drawing-vs-3D checks via cad_atelier_audit (dimensions, holes, appearance, annotations; score >=85, no mismatch/unverified); only after the user accepts, cad_atelier_review promotes that part method. cad_atelier_learn stores user-taught rules and cad_atelier_playbook reads the persistent memory. It never guesses missing dimensions, tolerances, materials, thread details or hole functions. This version uses STEP as geometric source; it does not rebuild 3D geometry from a 2D drawing alone.",
+    "detail": "docs/DETAIL.md"
+  }
+}

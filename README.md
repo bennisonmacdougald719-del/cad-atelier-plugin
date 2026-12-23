@@ -1,0 +1,64 @@
+# CAD Atelier｜STEP 三维模型工坊 · v1.3.0
+
+一个安装在 DSH **desktop** profile 的专属 Host 插件，把「二维图先读懂 → 生成 SolidWorks 原生与结构海报 → 图纸自检 → 用户验收 → 方法入库」做成有状态、可审核、可长期更新的工作流。
+
+## 必须的作业顺序（插件 guidance 与门禁共同执行）
+
+1. **先看二维图**：用户给 DWG / DXF / PDF 时，先真正读图，然后调用 `cad_atelier_intake` 登记 `understood_summary`（关键尺寸、特征、孔/螺纹、注释）与 `questions`。
+   - 有不懂或图纸有问题：把工具返回的 `questions` 问用户并**等待**；工具状态为 `questions_for_user`，此后 `cad_atelier` 会被门禁拒绝。
+   - 用户答复后，把答复摘要放进 `answers_from_user`，以 `questions: []` 再调用 intake；只有状态变为 `ready_to_model` 才允许建模。
+   - 图纸清楚：先明确告诉用户“**图纸已看懂，无阻塞问题**”，再用返回的 `intake_id` 调用 `cad_atelier`。
+2. **建模**：`cad_atelier(step_path, intake_id, drawing_files)` 用 SolidWorks `LoadFile4` 直接导入 STEP，另存原生 `.SLDPRT`，读取 Body2 实测数据并自动设计海报。返回的 `status: ready` **只是候选初稿**，不是验收通过。
+3. **交付前至少两轮不同的图纸比对**：`cad_atelier_audit(part_id, drawing_files, checks)`。
+   - checks 必含四类：`dimensions`(35分)、`holes`(25分)、`appearance`(25分)、`annotations`(15分)。
+   - 状态因子：`matched`=1；`minor`=0.7；`not_applicable`=1（必须在 detail 说明图中确实没有该类要求）；`mismatch`/`unverified`=0。
+   - 两轮必须是**不同证据**（完全相同的 checks 指纹被拒）；每轮写清 drawing callout vs 3D 实测值和比较视角。
+   - 通过门槛：**自检 ≥85 分、零 mismatch/unverified、至少 2 轮** → `status: ready_for_user_review`。不达门槛的轮次不可交付，需修订后重新 `cad_atelier` 为下一 iteration 并重新做两轮。
+4. **请用户验收**：将候选与所有 `minor`/简化说明如实给用户；等用户明确说通过。
+5. **通过才升级方法**：`cad_atelier_review(part_id, approved:true, method_summary)` 将该零件可复用方法写入 `methods` 并加 revision。用户指出偏差或不满 → `cad_atelier_review(part_id, approved:false, feedback)`，记退回但不升级；修改后重新生成新 iteration、重新两轮 audit。
+6. **用户教的规则**：`cad_atelier_learn(rule, context?)` 立即持久化；`cad_atelier_playbook` 随时读取原则、规则、已认可方法和当前零件状态。新任务开始前先读。
+
+> 现在不允许“看完图就静默开画”。读图有疑问必须先问；自检未过或用户未通过的方法绝不会进入 `methods`。
+
+## 安装状态
+
+- Bundle：`@local/cad-atelier@1.2.1`，经 `plugin_manager.install_bundle` 安装到 **desktop** profile；Plugin Manager 显示名 **CAD Atelier｜三维模型工坊**，原创 icon.svg 与详情预览 docs/preview.jpg。
+- Profile 包路径只是指向工作区的 link；源码目录就是包目录。
+- 长期记忆：`%DSH_HOME%\cad-atelier\memory.json`（以及人读版 `playbook.md`）。当前已验证 revision 8：8 条内置原则 + 2 条用户教过的规则（新装种子含 10 条原则） + **1 条用户认可的方法 M001**（新装种子也自带）。用户已明确回复“通过”，已调用 `cad_atelier_review` 升级。
+- 本轮实际 part：`part-ea480636a6`（密封块，iteration 1），两轮 audit 自检 **88/100**；用户回复“通过”后已调用 `cad_atelier_review approved:true`：`status: approved`，方法 **M001 version 1** 已写入长期方法库（revision 8，methods=1）。**时序说明（审查纠正）**：这个候选和两轮 audit 是在读图 intake 新门禁上线之前生成的；随后才补登记了 intake（intake-d5691955a1bcc1d4，意图字段亦自注为“历史已生成候选的补读图登记”）。因此本样例不能证明“先读图→建模型”的新顺序已被完整端到端跑通：新顺序由独立门禁测试验证（无 intake 的 cad_atelier 被拒；有疑问的 intake blocked，答复后才 ready）。
+
+## Model-facing tools
+
+- `cad_atelier_intake`：二维图读图登记/疑问阻断。
+- `cad_atelier`：STEP → SolidWorks .SLDPRT + 自动设计海报的候选初稿；记录 part_id、iteration。
+- `cad_atelier_audit`：两轮图纸比对 / ≥85 分 / 零 blocking 的交付门禁。
+- `cad_atelier_review`：记录用户验收 verdict；通过后升级方法，不通过只记反馈。
+- `cad_atelier_learn`：用户教的一般规则。
+- `cad_atelier_playbook`：读取长期记忆与方法库。
+
+## 输出
+
+默认 `<STEP 同目录>/<stem>_三维工坊/`；可用 output_dir 指定：
+
+- `<标题>.SLDPRT` — SolidWorks 原生单一实体（直接 STEP 导入，无缩放/重画）。
+- `<标题>_结构海报.png` — 2400 × 3040 px、300 dpi；同布局 `.jpg`。
+- `hero_render.png` / `view_front.png` / `view_top.png` / `view_right.png` / `iso_orb.png` — 双色处理的真实 SolidWorks 视口渲染。
+- `poster.html` — 可编辑的 HTML/CSS 版式。
+- `manifest.json` — schema、实测几何、源 STEP SHA-256、主题、产物路径。
+- `pipeline.log` — 导入/测量/截图/异常日志。
+
+自动美术：按形体自动选 `松石铜光 / 靛蓝银雾 / 朱砂暖沙`；主视觉是等轴测，下方是三向正投影、三张实测卡和 READING NOTE。
+
+## 测量字段与限制
+
+- 实测：外包络 W(X)×D(Z)×H(Y)、体积、表面积、Body2 数量、面数、边数；可算包络利用率 = 体积 / 外框体积。
+- 不猜材料密度、不计算质量；不伪称图纸公差；不猜孔功能；螺纹简化必须在交付说明中显式标注。海报若写实测值就只来自导入实体。
+- **v1.2 仍以 STEP 为几何源**：intake 能读图提疑、audit 能按图把关，但引擎不能只凭 DWG/PDF/DXF 自动重建新的三维形状；若只给二维图，需要先由人/其它建模链路提供 STEP。
+- 自动流水线支持 SolidWorks 2027、单个 solid body 的零件 STEP；多实体/装配/非零件文档 → `needs_feedback`，不偷偷取其中一个。
+- 运行时 Windows + 本机 DSH Python（Pillow、numpy）+ Edge/Chrome；插件自带 `vendor/pywin32`。SolidWorks 未运行会由 COM 自动启动；只关闭自己导入的那份文档，不关闭用户其它文档。
+- 可选环境变量：`CAD_ATELIER_PYTHON`、`CAD_ATELIER_BROWSER`、`CAD_ATELIER_SW_TLB`、`CAD_ATELIER_MEMORY_PATH`。
+- 本机 GUI 视觉显示在没有浏览器控制的情况下只完成了元数据/资源 JSON 校验，没有做 Plugin Manager 截图级验证。
+
+## 移植给其他 AI
+
+打包件：`CAD_Atelier_Plugin_v1.3.0.zip`（工作区根）。解压后读包根 `AI_INSTALL_PROMPT.md`；给用户的粘贴语在 `SEND_TO_OTHER_AI.md`，另有 `START_HERE_用户说明.txt`。该包是 DSH Host 插件（需要对方有 DSH 的 plugin_manager），不是任意 AI 平台都能直接加载的通用插件；非 DSH 环境需要另行适配。安装包的发种子含 10 条原则与已认可的 M001 密封块方法（rev 1 起步）；本机私有记忆不会自动跨设备同步，可人工发送 memory.json 审查。

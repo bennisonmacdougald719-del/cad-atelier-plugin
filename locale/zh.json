@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CAD Atelier｜三维模型工坊",
+    "description": "CAD Atelier 把本地 STEP 自动转为 SolidWorks 原生零件并设计结构海报，严格执行先读二维图→再建模→至少两轮图纸自检→用户验收后才升级方法的闭环：cad_atelier_intake 先登记对 DWG/PDF/DXF 的理解，有疑问必须先问用户（未答复不得建模）；cad_atelier 仅出候选，cad_atelier_audit 必须对尺寸、孔、外观和标注做两轮不同证据对照、≥85分且无 mismatch/unverified；用户明确通过后才用 cad_atelier_review 总结升级该零件方法；用户教的规则用 cad_atelier_learn 记忆，新活先读 cad_atelier_playbook。不猜尺寸、公差、材料、螺纹或孔用途。本版以 STEP 为几何源，不能仅凭二维图自动重建三维形体。",
+    "detail": "docs/DETAIL.md"
+  }
+}

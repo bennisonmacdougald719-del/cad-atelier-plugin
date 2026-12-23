@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>@@TITLE@@ · CAD Atelier 结构海报</title>
+<style>
+:root{--bg:@@BG@@;--ink:@@INK@@;--hero1:@@HERO1@@;--hero2:@@HERO2@@;--hero3:@@HERO3@@;--herohi:@@HEROHI@@;--gold:@@GOLD@@;--accent:@@ACCENT@@;--accent2:@@ACCENT2@@;--teal:@@TEAL@@;--teal2:@@TEAL2@@;--panel:@@PANEL@@;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{width:1200px;height:1520px;overflow:hidden;position:relative;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink)}
+.page{position:relative;width:1200px;height:1520px;padding:28px 56px 20px;display:flex;flex-direction:column;z-index:2}
+body:before{content:"";position:absolute;left:-200px;top:-240px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(209,133,91,.17),rgba(209,133,91,0) 68%);z-index:0}
+body:after{content:"";position:absolute;right:-260px;top:600px;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(20,105,108,.10),rgba(20,105,108,0) 70%);z-index:0}
+header{height:78px;flex:none;display:flex;justify-content:space-between;align-items:center;position:relative}
+.title-wrap{display:flex;align-items:center;gap:18px}
+.bar{width:8px;height:67px;border-radius:6px;background:linear-gradient(180deg,var(--accent) 0%,var(--gold) 100%);box-shadow:0 4px 9px rgba(182,86,42,.16)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:2.7px;color:var(--teal);line-height:1.25;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.eyebrow .en{font:600 10.5px Bahnschrift,Arial,sans-serif;letter-spacing:2.4px;color:#9e6b4d}
+h1{margin:1px 0 0;line-height:1.04;display:flex;align-items:baseline;gap:19px;color:var(--ink);font-size:@@TSIZE@@px;font-weight:900;font-family:"Noto Serif SC","SimSun",serif;letter-spacing:1.6px;white-space:nowrap}
+h1 .latin{font:600 15px Bahnschrift,Arial,sans-serif;letter-spacing:3.1px;color:var(--teal);white-space:nowrap}
+.batch{display:flex;align-items:center;gap:15px;padding:8px 18px 8px 14px;border:1px solid rgba(17,71,78,.22);border-radius:17px;background:rgba(255,252,245,.48);min-width:244px;justify-content:center}
+.batch .qty{font:800 49px Bahnschrift,Arial,sans-serif;color:var(--accent2);line-height:1;letter-spacing:1px}
+.batch .copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding-left:14px;border-left:1px solid rgba(17,71,78,.2)}
+.batch .copy small{font:700 9.5px Bahnschrift,Arial,sans-serif;letter-spacing:1.55px;color:#8a725d}
+.batch .copy b{font-size:16px;font-weight:800;letter-spacing:1.1px;color:var(--ink)}
+.batch .copy span{font:600 11px "Microsoft YaHei",sans-serif;color:#466a70}
+.hero{height:438px;flex:none;margin-top:16px;position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 89% 15%,var(--herohi) 0%,rgba(0,0,0,0) 49%),linear-gradient(112deg,var(--hero1) 0%,var(--hero2) 52%,var(--hero3) 100%);box-shadow:0 18px 35px rgba(17,43,48,.15)}
+.hero:before{content:"";position:absolute;left:-95px;top:-160px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(246,207,170,.16);box-shadow:0 0 0 42px rgba(246,207,170,.035),0 0 0 84px rgba(246,207,170,.024),0 0 0 126px rgba(246,207,170,.018)}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(247,240,227,.17) .9px,transparent 1.1px);background-size:22px 22px;opacity:.22;-webkit-mask-image:linear-gradient(to right,black,transparent 62%);mask-image:linear-gradient(to right,black,transparent 62%)}
+.hero-copy{position:relative;z-index:4;height:100%;width:643px;padding:25px 0 22px 35px}
+.hero-kicker{display:flex;align-items:center;gap:10px;font:700 11.5px Bahnschrift,Arial,sans-serif;letter-spacing:2.4px;color:var(--gold)}
+.hero-kicker:before{content:"";display:block;width:19px;height:2px;background:var(--gold);border-radius:2px}
+.hero h2{font-family:"Noto Serif SC","SimSun",serif;font-weight:900;font-size:43px;line-height:1.23;letter-spacing:1.4px;margin:10px 0 10px;color:#faf4e8}
+.hero h2 .gold{color:var(--gold);display:inline-block}
+.hero p{width:548px;margin:0;color:rgba(244,238,224,.77);font-size:13.2px;line-height:1.72;letter-spacing:.26px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{border:1px solid rgba(234,198,159,.25);background:rgba(247,239,227,.07);border-radius:999px;padding:4px 11px 5px;color:#e6d9c7;font-size:10.5px;letter-spacing:.7px;font-weight:500;white-space:nowrap}
+.chip b{color:var(--gold);font-weight:700;font-family:Bahnschrift,Arial,sans-serif;letter-spacing:1px}
+.hero-stats{display:flex;align-items:stretch;margin-top:16px;padding-top:13px;border-top:1px solid rgba(237,223,200,.18);width:566px}
+.stat{flex:1;padding:0 19px;border-left:1px solid rgba(237,223,200,.19);min-height:46px}
+.stat:first-child{padding-left:0;border-left:0}
+.stat .value{font:700 29px Bahnschrift,Arial,sans-serif;letter-spacing:.4px;line-height:1.05;color:#faf4e8;white-space:nowrap}
+.stat .value .u{font:500 12px "Microsoft YaHei",sans-serif;letter-spacing:.2px;color:var(--gold);margin-left:4px}
+.stat .label{margin-top:4px;color:rgba(238,226,210,.61);font-size:10.4px;letter-spacing:.65px;white-space:nowrap}
+.stat .label b{font:700 10.5px Bahnschrift,Arial,sans-serif;letter-spacing:1.2px;color:var(--gold);margin-right:3px;opacity:.88}
+.hero-visual{position:absolute;z-index:3;right:20px;top:5px;width:394px;height:428px;pointer-events:none}
+.hero-visual .halo{position:absolute;left:-10px;top:24px;width:398px;height:398px;border-radius:50%;border:1px solid rgba(215,236,229,.35);box-shadow:0 0 0 16px rgba(215,236,229,.06),0 0 0 36px rgba(215,236,229,.035)}
+.hero-visual img{position:absolute;right:7px;top:0;width:360px;height:431px;object-fit:cover;border-radius:27px;border:1px solid rgba(243,252,246,.52);box-shadow:0 20px 38px rgba(0,9,15,.37)}
+.render-tag{position:absolute;z-index:6;right:20px;bottom:14px;display:flex;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;background:rgba(6,30,36,.80);border:1px solid rgba(221,240,231,.24);color:#e5eee6;font:600 9.5px Bahnschrift,Arial,sans-serif;letter-spacing:1.25px}
+.render-tag i{display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(240,155,102,.17)}
+.sec-head{height:47px;flex:none;margin-top:18px;display:flex;align-items:flex-end;justify-content:space-between}
+.sec-title{display:flex;align-items:baseline;gap:14px}
+.sec-no{font:800 12px Bahnschrift,Arial,sans-serif;letter-spacing:2.1px;color:var(--accent2);transform:translateY(-2px)}
+.sec-title h3{margin:0;color:var(--ink);font:900 26px "Noto Serif SC","SimSun",serif;letter-spacing:1.2px;line-height:1.1}
+.sec-title .desc{font-size:11.5px;color:#6d807c;letter-spacing:.7px;margin-left:4px}
+.legend{display:flex;gap:15px;align-items:center;padding-bottom:4px}
+.lg{display:flex;align-items:center;gap:6px;font-size:11px;color:#59736f;letter-spacing:.5px;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:9px;border-radius:3px}
+.sw.t{background:rgba(11,119,114,.16);border:1.5px solid var(--teal2)}
+.sw.a{background:transparent;border:1.5px solid var(--gold)}
+.sw.dash{width:17px;height:0;border-top:2px dashed var(--teal);border-radius:0}
+.views-panel{height:519px;flex:none;margin-top:8px;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid rgba(24,68,74,.11);box-shadow:0 10px 27px rgba(67,53,33,.08);background-image:radial-gradient(rgba(17,92,99,.11) 1px,transparent 1.2px);background-size:20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 20px 15px}
+.view-card{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.v-head{display:flex;align-items:center;gap:8px;padding:0 5px 10px;color:var(--teal);white-space:nowrap}
+.v-head b{font:800 15px Bahnschrift,Arial,sans-serif;letter-spacing:2px}
+.v-head span{font-size:14px;font-weight:800;letter-spacing:1px}
+.v-head em{margin-left:auto;font:600 10px Bahnschrift,Arial,sans-serif;letter-spacing:1.3px;font-style:normal;color:var(--accent2);opacity:.8}
+.view-card img{width:100%;height:342px;object-fit:cover;display:block;border-radius:22px;border:1px solid rgba(255,255,255,.8);box-shadow:0 5px 16px rgba(26,58,62,.14)}
+.v-foot{display:flex;align-items:baseline;justify-content:space-between;padding:12px 5px 0;color:var(--ink);white-space:nowrap}
+.v-foot .dim{font:700 25px Bahnschrift,Arial,sans-serif;letter-spacing:.5px;color:var(--teal)}
+.v-foot .dim i{font:600 11px "Microsoft YaHei",sans-serif;font-style:normal;color:var(--accent2);letter-spacing:.3px;margin-left:2px}
+.v-foot .axis{font-size:10.5px;color:#657d7a;letter-spacing:.4px}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:257px;flex:none;margin-top:17px}
+.detail{position:relative;border-radius:24px;padding:16px 18px 13px;overflow:hidden;border:1px solid;display:flex;flex-direction:column}
+.detail.a{background:linear-gradient(140deg,#f8e8d6 0%,#f1d4bd 100%);border-color:#e7c2a3;color:#44261e}
+.detail.b{background:linear-gradient(140deg,#e4f2ea 0%,#cfe6de 100%);border-color:#bbd9d0;color:#123c3c}
+.detail.c{background:linear-gradient(140deg,#f8eecf 0%,#f0dfb7 100%);border-color:#dfc996;color:#45351d}
+.detail:after{content:"";position:absolute;right:-34px;bottom:-42px;width:165px;height:165px;border-radius:50%;border:1px solid rgba(255,255,255,.38);box-shadow:0 0 0 12px rgba(255,255,255,.11),0 0 0 27px rgba(255,255,255,.08)}
+.d-head{display:flex;align-items:center;gap:10px;position:relative;z-index:2;height:36px;flex:none}
+.d-badge{width:32px;height:32px;flex:none;display:flex;justify-content:center;align-items:center;border-radius:50%;font:800 19px Bahnschrift,Arial,sans-serif;color:#fff8ee}
+.detail.a .d-badge{background:#c4592d}.detail.b .d-badge{background:#13736f}.detail.c .d-badge{background:#a66a28}
+.d-title{display:flex;flex-direction:column;gap:1px}
+.d-title small{font:700 9px Bahnschrift,Arial,sans-serif;letter-spacing:1.55px;opacity:.67}
+.d-title h4{margin:0;font:800 20px "Noto Serif SC","SimSun",serif;letter-spacing:.8px;line-height:1.18}
+.d-body{position:relative;z-index:2;flex:1;display:flex;align-items:center;gap:9px;padding-top:4px}
+.d-art{flex:none;display:flex;align-items:center;justify-content:center}
+.d-copy{flex:1;min-width:0;padding-left:2px}
+.d-copy .lead{display:block;font-size:10px;font-weight:700;letter-spacing:.7px;opacity:.75;margin-bottom:4px;white-space:nowrap}
+.spec-line{display:flex;align-items:baseline;white-space:nowrap;gap:2px;line-height:1.05}
+.spec-line .num{font:700 26px Bahnschrift,Arial,sans-serif;letter-spacing:.1px}
+.spec-line .sep{font:600 17px Bahnschrift,Arial,sans-serif;opacity:.65;margin:0 2px}
+.spec-line .unit{font:700 11px Bahnschrift,Arial,sans-serif;opacity:.66;letter-spacing:.4px;margin-left:4px}
+.detail.a .spec-line .num{color:#a84522}.detail.b .spec-line .num{color:#0c6d68}.detail.c .spec-line .num{color:#91601f}
+.detail.a .spec-line .num{font-size:22.5px}
+.cap{margin-top:5px;font-size:10.5px;font-weight:600;letter-spacing:.25px;opacity:.77;white-space:nowrap}
+.mini-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.mini-list li{font-size:11.8px;line-height:1.22;white-space:nowrap;letter-spacing:.05px;display:flex;align-items:center;gap:5px}
+.mini-list li:before{content:"";display:block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.58;flex:none}
+.mini-list b{font-weight:800}
+.ref-note{margin-top:7px;padding-top:6px;border-top:1px dashed rgba(85,55,36,.22);font-size:10.1px;line-height:1.42;letter-spacing:.1px;opacity:.78;white-space:nowrap}
+.detail.b .ref-note{border-top-color:rgba(18,73,73,.22)}
+.detail.c .ref-note{border-top-color:rgba(102,77,32,.24)}
+.orb{width:123px;height:123px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.74);box-shadow:0 3px 10px rgba(16,67,66,.18);object-fit:cover}
+.artbox{display:block;width:124px;height:114px}
+footer{height:33px;flex:none;margin-top:14px;border-top:1px solid rgba(24,68,74,.18);display:flex;justify-content:space-between;align-items:flex-end;color:#6e7e77;font-size:10.1px;letter-spacing:.18px;line-height:1.25;gap:20px}
+footer .source{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+footer .source b{font:700 10.5px Bahnschrift,Arial,sans-serif;letter-spacing:1px;color:var(--teal);margin-right:8px}
+footer .meta{font:600 10.5px Bahnschrift,Arial,sans-serif;letter-spacing:1.1px;color:var(--teal);white-space:nowrap}
+footer .meta .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent2);margin:0 7px 1px}
+</style></head>
+<body><div class="page">
+<header>
+ <div class="title-wrap"><div class="bar"></div><div><div class="eyebrow">@@KICKER@@<span class="en">@@ENKICK@@</span></div><h1>@@TITLE@@<span class="latin">@@LATIN@@</span></h1></div></div>
+ <div class="batch"><div class="qty">@@BODIES@@</div><div class="copy"><small>SOLID CHECK · TOPOLOGY</small><b>单一实体核验</b><span>@@FACES@@ 面 · @@EDGES@@ 边 · @@BUCKETZH@@</span></div></div>
+</header>
+<section class="hero">
+ <div class="hero-copy">
+  <div class="hero-kicker">MODEL PORTRAIT · @@BUCKETEN@@</div>
+  <h2>@@HL1@@<br><span class="gold">@@HL2@@</span></h2>
+  <p>@@PARA@@</p>
+  <div class="chips"><div class="chip"><b>STEP → SLDPRT</b>&nbsp; 直接转化</div><div class="chip">配色 · <b>@@THEMEZH@@</b></div><div class="chip">AUTO LAYOUT&nbsp; <b>01</b></div></div>
+  <div class="hero-stats">
+   <div class="stat"><div class="value">@@W@@<span class="u">mm</span></div><div class="label"><b>W · X</b>宽 / WIDTH</div></div>
+   <div class="stat"><div class="value">@@D@@<span class="u">mm</span></div><div class="label"><b>D · Z</b>深 / DEPTH</div></div>
+   <div class="stat"><div class="value">@@H@@<span class="u">mm</span></div><div class="label"><b>H · Y</b>高 / HEIGHT</div></div>
+  </div>
+ </div>
+ <div class="hero-visual"><div class="halo"></div><img src="hero_render.png" alt="STEP实体等轴测渲染"><div class="render-tag"><i></i>ISOMETRIC · SOLIDWORKS RENDER</div></div>
+</section>
+<div class="sec-head">
+ <div class="sec-title"><span class="sec-no">02 / ORTHOGRAPHIC STUDY</span><h3>三向正投影</h3><span class="desc">从三个正交方向读轮廓</span></div>
+ <div class="legend"><span class="lg"><i class="sw t"></i>SolidWorks 视口</span><span class="lg"><i class="sw a"></i>自动配色</span><span class="lg"><i class="sw dash"></i>独立适配</span></div>
+</div>
+<div class="views-panel">
+ <div class="view-card"><div class="v-head"><b>FRONT</b><span>正视</span><em>VIEW 02</em></div><img src="view_front.png" alt="正视渲染"><div class="v-foot"><span class="dim">@@W@@ × @@H@@<i>mm</i></span><span class="axis">宽 W · 高 H</span></div></div>
+ <div class="view-card"><div class="v-head"><b>TOP</b><span>俯视</span><em>VIEW 03</em></div><img src="view_top.png" alt="俯视渲染"><div class="v-foot"><span class="dim">@@W@@ × @@D@@<i>mm</i></span><span class="axis">宽 W · 深 D</span></div></div>
+ <div class="view-card"><div class="v-head"><b>RIGHT</b><span>右侧视</span><em>VIEW 04</em></div><img src="view_right.png" alt="右侧视渲染"><div class="v-foot"><span class="dim">@@D@@ × @@H@@<i>mm</i></span><span class="axis">深 D · 高 H</span></div></div>
+</div>
+<div class="details">
+ <div class="detail a">
+  <div class="d-head"><div class="d-badge">A</div><div class="d-title"><small>BOUNDING ENVELOPE</small><h4>三向包络</h4></div></div>
+  <div class="d-body">
+   <div class="d-art"><svg class="artbox" viewBox="0 0 124 114" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4BE91"/><stop offset="1" stop-color="#CF7B51"/></linearGradient><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><line x1="0" y1="0" x2="0" y2="7" stroke="#fff3df" stroke-width="1" opacity=".45"/></pattern></defs><path d="M12,37 L66,12 L111,32 L57,57 Z" fill="#F7C9A3" stroke="#7A432B" stroke-width="1.5"/><path d="M12,37 L57,57 L57,107 L12,86 Z" fill="url(#bx)" stroke="#7A432B" stroke-width="1.5"/><path d="M57,57 L111,32 L111,82 L57,107 Z" fill="#BB6442" stroke="#7A432B" stroke-width="1.5"/><path d="M12,37 L66,12 L111,32 L57,57 Z" fill="url(#hp)" stroke="none"/><path d="M57,57 L57,107 M12,86 L57,107 L111,82" fill="none" stroke="#7A432B" stroke-width="1.2" opacity=".7"/><g fill="#8F421F" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="11"><text x="24" y="28">W</text><text x="94" y="24">D</text><text x="99" y="69">H</text></g><g stroke="#8F421F" stroke-width="1.1" opacity=".7"><path d="M18,25 L30,25 M24,22 L27,25 L24,28" fill="none" stroke-linecap="round"/><path d="M77,17 L91,15 M88,11 L91,15 L86,17" fill="none" stroke-linecap="round"/><path d="M105,45 L105,63 M102,59 L105,63 L108,59" fill="none" stroke-linecap="round"/></g></svg></div>
+   <div class="d-copy"><span class="lead">实测外廓 · STEP ENVELOPE</span><div class="spec-line"><span class="num">@@W@@</span><span class="sep">×</span><span class="num">@@D@@</span><span class="sep">×</span><span class="num">@@H@@</span></div><div class="cap">宽 × 深 × 高 / mm · 三向包络</div><ul class="mini-list"><li>包络体积 <b>@@BBVOL@@ cm³</b></li><li>最长边 / 最短边 <b>@@RATIO@@ : 1</b></li></ul><div class="ref-note">尺寸为实测外廓，不冒充图纸公称值</div></div>
+  </div>
+ </div>
+ <div class="detail b">
+  <div class="d-head"><div class="d-badge">B</div><div class="d-title"><small>BODY TOPOLOGY</small><h4>实体拓扑</h4></div></div>
+  <div class="d-body">
+   <div class="d-art"><img class="orb" src="view_top.png" alt="俯视圆形装饰"></div>
+   <div class="d-copy"><span class="lead">SOLIDWORKS BODY2 · IMPORTED</span><div class="spec-line"><span class="num">@@BODIES@@</span><span class="unit">实体 / SOLID</span></div><div class="cap">单一实体 · 直接来自 STEP</div><ul class="mini-list"><li>面数 <b>@@FACES_S@@</b></li><li>边数 <b>@@EDGES_S@@</b></li></ul><div class="ref-note">未重画几何 · 只转换与核对</div></div>
+  </div>
+ </div>
+ <div class="detail c">
+  <div class="d-head"><div class="d-badge">C</div><div class="d-title"><small>VOLUME & AREA</small><h4>体量读数</h4></div></div>
+  <div class="d-body">
+   <div class="d-art"><img class="orb" src="iso_orb.png" alt="等轴测圆形装饰"></div>
+   <div class="d-copy"><span class="lead">GEOMETRY ONLY · 不猜材质</span><div class="spec-line"><span class="num">@@VOLTEXT@@</span><span class="unit">@@VOLUNIT@@</span></div><div class="cap">实体体积 · 密度未知不估算质量</div><ul class="mini-list"><li>表面积 <b>@@AREATEXT@@ @@AREAUNIT@@</b></li><li>包络利用率 <b>@@FILL@@%</b></li></ul><div class="ref-note">材料参数请以图纸为准；未确认不猜测</div></div>
+  </div>
+ </div>
+</div>
+<footer>
+ <div class="source"><b>READING NOTE</b>@@NOTE@@</div>
+ <div class="meta">@@META@@</div>
+</footer>
+</div></body></html>

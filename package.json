@@ -1,0 +1,32 @@
+{
+  "name": "@local/cad-atelier",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "CAD Atelier｜三维模型工坊：先读二维图、审图提问，STEP→SolidWorks原生模型与自动结构海报，两轮图纸自检、用户验收后按零件学习方法。",
+  "exports": {
+    ".": "./host-v5.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "host-v5.js",
+    "lib/*.js",
+    "engine/*.py",
+    "engine/poster_template.html",
+    "vendor/pywin32",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/*",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
