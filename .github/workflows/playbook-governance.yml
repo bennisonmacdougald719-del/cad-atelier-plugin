@@ -1,0 +1,24 @@
+name: Playbook governance
+on:
+  pull_request:
+    paths:
+      - "proposals/**"
+      - "playbook/**"
+      - "scripts/**"
+      - "GOVERNANCE.md"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check canonical lock and pending proposals (no self-approval)
+        env:
+          GOV_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/validate-governance.mjs

@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 *.tmp
+
+# private per-machine working memory (never commit)
+.cad-atelier-local/

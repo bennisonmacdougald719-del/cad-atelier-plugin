@@ -1,0 +1,16 @@
+{
+  "schema": "cad-atelier/canonical-lock-v1",
+  "revision": 30,
+  "sha256": "68c837704c1158d294367404999ca720a0d4468eabee020d3c55c9cba33c4af0",
+  "method_ids": [
+    "M001",
+    "M002"
+  ],
+  "lesson_ids": [
+    "L001",
+    "L002",
+    "L003",
+    "L004",
+    "L005"
+  ]
+}
