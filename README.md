@@ -1,4 +1,19 @@
-# CAD Atelier｜图纸先行的 SolidWorks 工坊 · v1.5.0
+# CAD Atelier｜图纸先行的 SolidWorks 工坊 · v1.6.0
+
+
+---
+
+
+
+## ♻ v1.6.0 自动保留规则（只留精华，省空间）
+
+- **验收通过 → 自动归位**：`cad_atelier_review(approved:true)` 现在先调用 `lib/artifact-retention.js` 把当前最终包哈希校验后复制到 `D:\Deepseek模型\<标题>\`（若重名则自动加 `_2`），再更新 memory 中 artifacts 路径并删除旧工作目录；`pipeline.log`、`build_log.json`、`.cad_atelier_task.json`、`_zoom*` 等临时文件不会进归档。归档成功后返回的 `archive` 字段有归档目录与文件数；如果归档失败返回 `archive_failed`，不会把通过状态写进记忆，原候选也不删。
+- **用户退回 → 立即删**：`cad_atelier_review(approved:false)` 记录 feedback 后，自动删除该轮未通过候选目录并把 iteration.artifacts 置空（保留文字审计记录）。
+- **audit 低于门槛 → 立即删**：`cad_atelier_audit` 得出 `needs_revision` 时删除当前候选目录。
+- **新 iteration 取代旧候选 → 删除旧目录**：`cad_atelier` 生成下一轮时自动清理同一 part 以前 iteration 的候选；若旧版和新版共用同一 output_dir，只清旧 iteration 的路径记录，绝不删新文件。
+- **等待验收的候选不误删**：两轮 audit 通过、状态 awaiting_user_approval 的候选在用户回复之前仍保留；一旦用户退回或换新轮就自动清理。
+- **归档区受保护**：清理器只删除带 `schema: cad-atelier/step-to-poster/v1` manifest 的生成目录，永不删 `D:\Deepseek模型` 归档区。归档根目录可用 `CAD_ATELIER_ARCHIVE_ROOT` 覆盖（其它电脑用），Windows 默认是 `D:\Deepseek模型`。
+- 测试：`node scripts/test-retention-v3.mjs` 用临时目录验证 4 条路径（归档、用户退回、失败 audit、旧 iteration 清理）；不会改真实工坊记忆或真实 D 盘归档。
 
 
 ---

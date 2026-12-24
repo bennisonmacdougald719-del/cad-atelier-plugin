@@ -1,6 +1,6 @@
 {
   "name": "@local/cad-atelier",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "description": "CAD Atelier｜三维模型工坊：先读二维图、审图提问，STEP→SolidWorks原生模型与自动结构海报，两轮图纸自检、用户验收后按零件学习方法。",
@@ -33,6 +33,7 @@
     "validate:governance": "node scripts/validate-governance.mjs",
     "init:local-playbook": "node scripts/init-local-playbook.mjs",
     "merge:canonical": "node scripts/merge-canonical.mjs",
-    "propose": "node scripts/make-proposal.mjs"
+    "propose": "node scripts/make-proposal.mjs",
+    "test:retention": "node scripts/test-retention-v3.mjs"
   }
 }
