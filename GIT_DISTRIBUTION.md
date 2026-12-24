@@ -2,7 +2,7 @@
 
 **请先读 GOVERNANCE.md。** 旧 v1.4.0 的“把 CAD_ATELIER_MEMORY_PATH 指向 playbook/memory.json 并直接 push”做法已废止——多人/多 AI 直接写同一公共记忆会导致坏经验污染。
 
-- Canonical 公共记忆（只读）：`playbook/memory.json`，锁在 `playbook/CANONICAL.lock.json`。当前 revision 30，方法 M001、M002，规则 L001–L005。
+- Canonical 公共记忆（只读）：`playbook/memory.json`，锁在 `playbook/CANONICAL.lock.json`。当前 revision 38，方法 M001–M003，规则 L001–L006。
 - 每台电脑的自用工作副本：`node scripts/init-local-playbook.mjs --target .cad-atelier-local/memory.json`，然后只把 `CAD_ATELIER_MEMORY_PATH` 指向这个未跟踪文件。`.gitignore` 已忽略 `.cad-atelier-local/`。
 - 获取 owner 新认可：`git pull --ff-only` → `node scripts/merge-canonical.mjs --target .cad-atelier-local/memory.json`。脚本只补入 canonical 新条目，不覆盖工作日志；编号冲突会停下报错。
 - 你本机做的 `learn`/验收通过的单件方法仅本机有效。回传：`node scripts/make-proposal.mjs --author ... --kind method|lesson --id ... --target .cad-atelier-local/memory.json` → 生成 checksum 封存的 `proposals/pending/*.json` → 自己的 fork 建分支 → 只提交该提案 → 对 main 开 PR → owner 审核。PR 修改 `playbook/memory.json` 会被 `scripts/validate-governance.mjs` 判失败。

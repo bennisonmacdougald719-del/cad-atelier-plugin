@@ -68,7 +68,7 @@
 3. 通过后，**由 owner** 手工把已认可的 lesson/method 追加进 canonical（不改写原有已批准条目），把 proposal 移到 `proposals/archive/` 并写 `reviewedBy/reviewedAt/proposalId` 追溯。
 4. 运行 `node scripts/seal-canonical.mjs` 更新 lock，运行 `node scripts/validate-governance.mjs` 检查，提交到 main 并打新 tag（例如 v1.5.0 → v1.6.0）。一次只晋升一个主题。
 5. 未通过：保留提案但不要合并；可在 PR 评论拒绝原因，必要时给 `reject_reason`。绝不自动合并。
-6. 回滚：`git revert <升级提交>` 或 checkout 上一个已封存 tag；本机 canonical 由 owner 重新发放。v1.4.0 及 revision 30 是已验证的 known-good 基线（M001、M002、L001–L005）。
+6. 回滚：`git revert <升级提交>` 或 checkout 上一个已封存 tag；本机 canonical 由 owner 重新发放。当前 known-good 基线为 v1.6.1 / canonical revision 38（M001–M003、L001–L006）；历史 v1.4.0 / revision 30（M001–M002、L001–L005）也可回滚。
 
 ## 技术硬闸门
 

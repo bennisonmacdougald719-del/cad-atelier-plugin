@@ -1,4 +1,4 @@
-# CAD Atelier｜图纸先行的 SolidWorks 工坊 · v1.6.0
+# CAD Atelier｜图纸先行的 SolidWorks 工坊 · v1.6.1
 
 
 ---
@@ -20,7 +20,7 @@
 
 ## ⚠ v1.5.0 治理（先读 GOVERNANCE.md）
 
-- `playbook/memory.json` 是 **owner 审核的 canonical 公共记忆**（revision 30、M001/M002、L001–L005；已剥离本地路径、intake、runs 等私有工作日志）。**不是工作草稿文件，不要直接写入**。
+- `playbook/memory.json` 是 **owner 审核的 canonical 公共记忆**（revision 38、M001–M003、L001–L006；已剥离本地路径、intake、runs 等私有工作日志）。**不是工作草稿文件，不要直接写入**。
 - 新电脑/其他 AI 请先建本机工作副本：`node scripts/init-local-playbook.mjs --target .cad-atelier-local/memory.json`，把 `CAD_ATELIER_MEMORY_PATH` 指向 `<clone>/.cad-atelier-local/memory.json`。之后 pull 后运行 `node scripts/merge-canonical.mjs` 只合并 owner 新认可的知识。
 - 别人要回传经验：本机有证据后运行 `node scripts/make-proposal.mjs ...` 生成 `proposals/pending/*.json`，在自己 fork 开 PR。**PR 不得编辑 playbook/memory.json**，必须 owner 审核后手工晋升。
 - 自动校验：`node scripts/validate-governance.mjs`；GitHub Actions 对 PR 运行；`memory-v3.js` 拒绝把 canonical 当工作记忆写入。
@@ -103,7 +103,7 @@
 
 - 用户明确回复“通过”，已调用 cad_atelier_review approved:true。
 - 新增已认可方法 **M002 高压六通 v1**（自检 97.8 分）：删除4个Ø2工艺孔、10个 SolidWorks CosmeticThread 装饰螺纹线均已写入。
-- 本仓库 `playbook/memory.json` 为 canonical 公共记忆（revision 30，含 M001、M002 和 L001–L005）。**旧说法“直接把这个文件作为工作记忆并 push”已废止，按 v1.5.0 GOVERNANCE.md 用本地工作副本+提案。**
+- 本仓库 `playbook/memory.json` 为 canonical 公共记忆（revision 38，含 M001–M003 和 L001–L006）。**旧说法“直接把这个文件作为工作记忆并 push”已废止，按 v1.5.0 GOVERNANCE.md 用本地工作副本+提案。**
 
 
 ## v1.6.1 螺纹装饰线通用化修复
