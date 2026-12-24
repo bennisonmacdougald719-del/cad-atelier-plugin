@@ -104,3 +104,11 @@
 - 用户明确回复“通过”，已调用 cad_atelier_review approved:true。
 - 新增已认可方法 **M002 高压六通 v1**（自检 97.8 分）：删除4个Ø2工艺孔、10个 SolidWorks CosmeticThread 装饰螺纹线均已写入。
 - 本仓库 `playbook/memory.json` 为 canonical 公共记忆（revision 30，含 M001、M002 和 L001–L005）。**旧说法“直接把这个文件作为工作记忆并 push”已废止，按 v1.5.0 GOVERNANCE.md 用本地工作副本+提案。**
+
+
+## v1.6.1 螺纹装饰线通用化修复
+
+- `cosmetic_threads.py` 原来把高压六通的10个M20/UNF/M6目标写死并在找不到对应圆边时抛错，导致新阀芯（无内螺纹）第一步建模就在装饰螺纹线步骤失败。
+- 现改为：先按目标特征集合判断，存在已知匹配孔时才按视图可见性插入；若完全无匹配目标则记录 `CosmeticThread skipped: no recognized tapped-hole target edges on this part` 并正常继续。
+- 对阀芯HP-230612-3：1实体19面32边，cosmetic_thread_count=0（图纸只有A型中心孔，无内螺纹，不应强加螺纹装饰线）。
+- **仍需遵守L004**：若图纸有真实螺纹孔，不能把这处“无匹配则跳过”当成不做的借口；出现新螺纹几何时应扩展可匹配目标/方式并实际做装饰螺纹线。

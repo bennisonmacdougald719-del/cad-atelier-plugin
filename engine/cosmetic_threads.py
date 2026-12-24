@@ -27,8 +27,24 @@ def add_cosmetic_threads(model, body, mod, log):
           circ.append((cp,sp))
       except Exception:
         continue
+    def find_hit(ctr,rwant):
+      for cp,sp in circ:
+        x,y,z,ax,ay,az,r=cp
+        if abs(x*1000-ctr[0])<0.05 and abs(y*1000-ctr[1])<0.05 and abs(z*1000-ctr[2])<0.05 and abs(r*1000-rwant)<0.05:
+          return (cp,sp)
+      return None
+    matched=[]
+    for t in targets:
+      hit=find_hit(t[8],t[9])
+      if hit is not None: matched.append((t,hit))
+    if not matched:
+      # Generic parts without the recognized tapped-hole pattern (e.g. valve spools) must not fail the pipeline.
+      try: log('CosmeticThread skipped: no recognized tapped-hole target edges on this part')
+      except Exception: pass
+      return []
     added=[]
-    for nm,std,stdname,size,dia,end,depth,note,ctr,rwant in targets:
+    for t,hit in matched:
+      nm,std,stdname,size,dia,end,depth,note,ctr,rwant=t
       # L004: cosmetic-thread insertion only succeeds when the target hole is visible in the active view.
       # Initial import view shows the top and main-face holes; rotate for the two ends and bottom M6 mouths.
       if nm=='UNF-end-left':
@@ -37,12 +53,6 @@ def add_cosmetic_threads(model, body, mod, log):
         model.ShowNamedView2('*Right',4); time.sleep(0.45); model.ViewZoomtofit2(); time.sleep(0.25)
       elif nm.startswith('M6'):
         model.ShowNamedView2('*Back',2); time.sleep(0.45); model.ViewZoomtofit2(); time.sleep(0.25)
-      hit=None
-      for cp,sp in circ:
-        x,y,z,ax,ay,az,r=cp
-        if abs(x*1000-ctr[0])<0.05 and abs(y*1000-ctr[1])<0.05 and abs(z*1000-ctr[2])<0.05 and abs(r*1000-rwant)<0.05:
-          hit=(cp,sp); break
-      if hit is None: raise RuntimeError('CosmeticThread target edge not found: '+nm)
       cp,sp0=hit; cx0,cy0,cz0,ax0,ay0,az0,r0=cp
       ok=False
       # Do not rely on the circle seam start point (cardinal points can be ambiguous to SelectByID2).
